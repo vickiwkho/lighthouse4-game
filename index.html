@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lighthouse 4 英文大冒險 | 卡通繪本升級版</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-friendly Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-en: 'Fredoka', 'Inter', system-ui, sans-serif;
+      --font-zh: 'Noto Sans TC', system-ui, sans-serif;
+      --ink: #1e293b;
+    }
+
+    body {
+      font-family: var(--font-zh);
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 38%, #fef9c3 78%, #dcfce7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      color: var(--ink);
+    }
+
+    .font-en {
+      font-family: var(--font-en);
+    }
+
+    /* Cartoon Picture-Book Card & Button Styling */
+    .cartoon-card {
+      border: 3px solid #1e293b;
+      box-shadow: 0 6px 0 #1e293b;
+    }
+    .cartoon-card-sm {
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 4px 0 #1e293b;
+    }
+
+    .btn-3d {
+      border: 3px solid #1e293b;
+      box-shadow: 0 5px 0 #1e293b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1e293b;
+    }
+
+    .btn-3d-sm {
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 3px 0 #1e293b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-sm:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1e293b;
+    }
+
+    /* Speech Bubble Tail */
+    .speech-bubble {
+      position: relative;
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 22px;
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-right: 12px solid #1e293b;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 24px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 10px solid #ffffff;
+    }
+
+    @media (max-width: 639px) {
+      .speech-bubble::before,
+      .speech-bubble::after {
+        display: none;
+      }
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-8%); }
+      50% { transform: translateX(8%); }
+      100% { transform: translateX(-8%); }
+    }
+    .animate-cloud {
+      animation: cloudDrift 18s ease-in-out infinite;
+    }
+    .animate-cloud-slow {
+      animation: cloudDrift 26s ease-in-out infinite reverse;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes bounceHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-12px) scale(1.06); }
+      65% { transform: translateY(-3px) scale(0.98); }
+    }
+    .animate-happy {
+      animation: bounceHappy 0.65s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .animate-stamp {
+      animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes xpFloat {
+      0% { transform: translateY(8px) scale(0.8); opacity: 0; }
+      25% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(-32px) scale(1); opacity: 0; }
+    }
+    .animate-xp-float {
+      animation: xpFloat 1.1s ease-out forwards;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(30, 41, 59, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 relative">
+  <!-- Cartoon Storybook Scenery Background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none">
+    <!-- Sun -->
+    <svg class="absolute top-14 right-6 sm:right-16 w-24 h-24 sm:w-32 sm:h-32 opacity-90" viewBox="0 0 120 120">
+      <g stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+        <line x1="60" y1="6" x2="60" y2="20" />
+        <line x1="60" y1="100" x2="60" y2="114" />
+        <line x1="6" y1="60" x2="20" y2="60" />
+        <line x1="100" y1="60" x2="114" y2="60" />
+        <line x1="22" y1="22" x2="32" y2="32" />
+        <line x1="88" y1="88" x2="98" y2="98" />
+        <line x1="98" y1="22" x2="88" y2="32" />
+        <line x1="32" y1="88" x2="22" y2="98" />
+      </g>
+      <circle cx="60" cy="60" r="30" fill="#fde047" stroke="#f59e0b" stroke-width="4" />
+      <circle cx="50" cy="55" r="3" fill="#92400e" />
+      <circle cx="70" cy="55" r="3" fill="#92400e" />
+      <path d="M51 66 Q60 74 69 66" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <!-- Drifting Cartoon Clouds -->
+    <svg class="absolute top-20 left-4 w-36 sm:w-48 opacity-85 animate-cloud" viewBox="0 0 180 80">
+      <path d="M35 65 H145 C160 65 170 55 170 43 C170 31 159 23 147 25 C142 10 125 4 110 12 C99 2 76 4 68 18 C54 14 38 22 36 36 C24 38 18 47 20 56 C22 62 28 65 35 65 Z"
+        fill="#ffffff" stroke="#93c5fd" stroke-width="3" />
+    </svg>
+    <svg class="absolute top-44 right-1/4 w-28 sm:w-40 opacity-75 animate-cloud-slow" viewBox="0 0 180 80">
+      <path d="M35 65 H145 C160 65 170 55 170 43 C170 31 159 23 147 25 C142 10 125 4 110 12 C99 2 76 4 68 18 C54 14 38 22 36 36 C24 38 18 47 20 56 C22 62 28 65 35 65 Z"
+        fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+    </svg>
+
+    <!-- Rolling Hills & Cartoon Lighthouse at Bottom -->
+    <svg class="absolute bottom-0 left-0 w-full h-40 sm:h-56" preserveAspectRatio="none" viewBox="0 0 1440 260">
+      <path d="M0 170 Q280 70 580 155 T1140 135 T1440 165 L1440 260 L0 260 Z" fill="#86efac" opacity="0.7" />
+      <path d="M0 205 Q360 120 760 190 T1440 175 L1440 260 L0 260 Z" fill="#4ade80" opacity="0.65" />
+    </svg>
+  </div>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[3px] border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <!-- Brand / Home Button -->
+      <button id="btn-home-logo" class="flex items-center gap-2 text-left group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-200 border-2 border-slate-800 flex items-center justify-center shadow-[0_3px_0_#1e293b] group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 48 48">
+            <path d="M16 42 L20 16 H28 L32 42 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18.3 28 H29.7 L30.7 35 H17.3 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+            <rect x="19" y="10" width="10" height="7" rx="1.5" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M17 11 L24 4 L31 11 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M10 13 L17 13 M31 13 L38 13" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-en font-bold text-base sm:text-xl leading-tight text-sky-700">Lighthouse 4</h1>
+          <p class="text-[11px] sm:text-xs font-black text-amber-600">小二英文卡通大冒險</p>
+        </div>
+      </button>
+
+      <!-- Hero Badge, Stars & Audio Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Mini Hero Level Pill -->
+        <button id="btn-nav-hero" class="hidden md:flex items-center gap-1.5 bg-violet-100 border-2 border-slate-800 px-2.5 py-1 rounded-full shadow-[0_2px_0_#1e293b] hover:bg-violet-200 transition-colors" title="查看角色等級">
+          <span id="nav-hero-lv" class="font-en font-black text-xs bg-violet-600 text-white px-2 py-0.5 rounded-full">Lv.1</span>
+          <span id="nav-hero-title" class="text-xs font-black text-violet-900">新手探險家</span>
+        </button>
+
+        <!-- Total Stars Pill -->
+        <div class="flex items-center gap-1 bg-amber-100 border-2 border-slate-800 px-2.5 py-1 rounded-full shadow-[0_2px_0_#1e293b]">
+          <span class="text-sm sm:text-base">⭐</span>
+          <span id="nav-stars" class="font-en font-bold text-xs sm:text-sm text-amber-900">0 / 15</span>
+        </div>
+
+        <!-- Auto-Read Toggle -->
+        <button id="btn-toggle-autoread"
+          class="btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-200 text-emerald-950 hover:bg-emerald-300"
+          title="開關自動朗讀英文句子">
+          <span>🗣️</span>
+          <span class="hidden sm:inline" id="autoread-label">朗讀: 開</span>
+        </button>
+
+        <!-- SFX Mute Toggle -->
+        <button id="btn-toggle-sfx"
+          class="btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-200 text-sky-950 hover:bg-sky-300"
+          title="開關遊戲音效">
+          <span id="sfx-icon">🔊</span>
+          <span class="hidden sm:inline" id="sfx-label">音效: 開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7 pb-20">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Floating XP Toast Container -->
+  <div id="xp-toast-layer" class="fixed top-20 right-4 sm:right-10 z-50 pointer-events-none flex flex-col items-end gap-2"></div>
+
+  <!-- Level-Up Celebration Modal -->
+  <div id="levelup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl cartoon-card max-w-sm w-full p-6 text-center animate-pop relative overflow-hidden">
+      <div class="inline-block px-4 py-1 rounded-full bg-amber-300 border-2 border-slate-800 font-en font-black text-sm text-slate-900 mb-3">
+        ✨ LEVEL UP! 角色進化 ✨
+      </div>
+      <div id="levelup-avatar" class="w-36 h-36 mx-auto my-2 animate-float"></div>
+      <h3 id="levelup-title" class="text-2xl font-black text-violet-800 mb-1">Lv.2 單字小偵探</h3>
+      <p id="levelup-desc" class="text-sm font-bold text-slate-600 mb-5">豆豆換上咗新裝備！繼續儲經驗值解鎖更強形態！</p>
+      <button id="btn-close-levelup"
+        class="btn-3d w-full py-3 rounded-2xl bg-amber-400 text-slate-900 font-black text-lg">
+        太好啦！繼續冒險 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert!) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl cartoon-card max-w-sm w-full p-6 text-center animate-pop">
+      <div class="text-5xl mb-3">🔄</div>
+      <h3 class="text-xl font-black text-slate-800 mb-2">重設所有進度同角色等級？</h3>
+      <p class="text-sm text-slate-600 mb-6">重設之後，5 個單元嘅星星同豆豆嘅經驗值會清零，由 Lv.1 重新出發！</p>
+      <div class="flex gap-3 justify-center">
+        <button id="btn-cancel-reset"
+          class="btn-3d flex-1 py-3 rounded-2xl bg-slate-100 font-bold text-slate-700 hover:bg-slate-200">
+          取消
+        </button>
+        <button id="btn-confirm-reset"
+          class="btn-3d flex-1 py-3 rounded-2xl bg-rose-500 font-bold text-white hover:bg-rose-600">
+          確定重設
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. SOUND ENGINE (Web Audio API - 100% Offline, Preserved + LevelUp Chime)
+     * ============================================================================
+     */
+    const SoundEngine = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {
+          console.warn('Web Audio API not supported:', e);
+        }
+      },
+
+      playTone(freq, type = 'sine', duration = 0.12, startTimeOffset = 0, volume = 0.18) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        try {
+          const now = this.ctx.currentTime + startTimeOffset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {
+          console.warn('Sound playback error:', e);
+        }
+      },
+
+      // Crisp UI click / pop
+      click() {
+        this.playTone(620, 'triangle', 0.06, 0, 0.14);
+        this.playTone(880, 'sine', 0.05, 0.02, 0.08);
+      },
+
+      // Cheerful ascending chime / arpeggio
+      correct() {
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+        notes.forEach((n, i) => {
+          this.playTone(n, 'triangle', 0.18, i * 0.075, 0.2);
+        });
+      },
+
+      // Gentle playful boing / buzz
+      wrong() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 0.28);
+
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } catch (e) {}
+      },
+
+      // Playful stamp thud for Unit 3 MUST / MUST NOT stamps
+      stamp() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
+
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } catch (e) {}
+      },
+
+      // Victory fanfare melody
+      fanfare() {
+        const melody = [
+          { f: 523.25, t: 0.0, d: 0.14 },  // C5
+          { f: 659.25, t: 0.14, d: 0.14 }, // E5
+          { f: 783.99, t: 0.28, d: 0.14 }, // G5
+          { f: 1046.5, t: 0.44, d: 0.32 }, // C6
+          { f: 783.99, t: 0.68, d: 0.14 }, // G5
+          { f: 1046.5, t: 0.84, d: 0.48 }  // C6
+        ];
+        melody.forEach(m => this.playTone(m.f, 'triangle', m.d, m.t, 0.22));
+      },
+
+      // Sparkly level-up jingle
+      levelUp() {
+        const notes = [
+          { f: 587.33, t: 0.0, d: 0.11 },
+          { f: 739.99, t: 0.1, d: 0.11 },
+          { f: 880.0, t: 0.2, d: 0.11 },
+          { f: 1174.66, t: 0.3, d: 0.25 },
+          { f: 1479.98, t: 0.46, d: 0.42 }
+        ];
+        notes.forEach(n => this.playTone(n.f, 'sine', n.d, n.t, 0.22));
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. SPEECH ENGINE (Web Speech API - Kid-friendly English Reader)
+     * ============================================================================
+     */
+    const SpeechEngine = {
+      autoRead: true,
+      preferredVoice: null,
+
+      loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+        // Prefer en-GB (HK school standard) then en-US
+        this.preferredVoice =
+          voices.find(v => v.lang === 'en-GB' && /Google|Samantha|Daniel|Martha/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-GB') ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang.startsWith('en'));
+      },
+
+      speak(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const cleanText = text.replace(/\[\[|\]\]/g, '').replace(/___+/g, ' blank ');
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          if (!this.preferredVoice) this.loadVoices();
+          if (this.preferredVoice) utter.voice = this.preferredVoice;
+          utter.lang = this.preferredVoice ? this.preferredVoice.lang : 'en-GB';
+          utter.rate = 0.88; // Slightly slower for Primary 2 learners
+          utter.pitch = 1.05;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          console.warn('SpeechSynthesis error:', e);
+        }
+      }
+    };
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+      SpeechEngine.loadVoices();
+    }
+
+    /**
+     * ============================================================================
+     * 3. CONFETTI ENGINE (Canvas Celebration)
+     * ============================================================================
+     */
+    const Confetti = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+
+      launch() {
+        this.canvas = document.getElementById('confetti-canvas');
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+
+        const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
+        this.particles = Array.from({ length: 110 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: -20 - Math.random() * 200,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        if (this.animId) cancelAnimationFrame(this.animId);
+        const start = performance.now();
+
+        const loop = (now) => {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          let alive = false;
+          for (const p of this.particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y < this.canvas.height + 30) alive = true;
+
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate((p.rot * Math.PI) / 180);
+            this.ctx.fillStyle = p.color;
+            this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            this.ctx.restore();
+          }
+          if (alive && now - start < 4000) {
+            this.animId = requestAnimationFrame(loop);
+          } else {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          }
+        };
+        this.animId = requestAnimationFrame(loop);
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. CENTRALIZED GAME DATA (Preserved 100% Intact)
+     * ============================================================================
+     */
+    const GAME_DATA = {
+      units: [
+        // ------------------------------------------------------------------------
+        // UNIT 1: 「四季精靈」圖鑑大創作
+        // ------------------------------------------------------------------------
+        {
+          id: 'unit1',
+          number: 1,
+          title: '「四季精靈」圖鑑大創作',
+          subtitle: 'Seasons, Possessives & Simple Present',
+          icon: '🌸',
+          theme: {
+            cardBg: 'from-amber-50 to-orange-100',
+            border: 'border-orange-300',
+            badge: 'bg-orange-200 text-orange-900',
+            btn: 'bg-orange-500 border-orange-700 hover:bg-orange-600'
+          },
+          tags: ['in + 季節', 'its / their / her', 'He goes...', 'What...?'],
+          questions: [
+            {
+              type: 'choice',
+              badge: '季節介詞',
+              visual: { emoji: '🏖️☀️', bg: 'from-sky-100 to-amber-100', label: 'Summer 夏天' },
+              promptZh: '揀選正確嘅介詞完成句子：',
+              sentence: 'I go to the beach ___ summer.',
+              fullSentence: 'I go to the beach in summer.',
+              options: ['in', 'on', 'at'],
+              answer: 'in',
+              hintZh: '記住呀！四季（spring, summer, autumn, winter）前面一定要用 in！'
+            },
+            {
+              type: 'choice',
+              badge: '精靈外貌',
+              visual: { emoji: '⛄❄️', bg: 'from-cyan-100 to-blue-100', label: 'Snow Monster 雪怪' },
+              promptZh: '描述一隻雪怪嘅身體，應該用邊個詞？',
+              sentence: '___ body is white. Its eyes are small.',
+              fullSentence: 'Its body is white. Its eyes are small.',
+              options: ['Its', 'It', 'Their'],
+              answer: 'Its',
+              hintZh: '形容動物或精靈「牠的」身體，要用 Its（唔使加撇號）！'
+            },
+            {
+              type: 'choice',
+              badge: '第三身單數',
+              visual: { emoji: '🥾🍁', bg: 'from-orange-100 to-amber-200', label: 'Autumn 秋天' },
+              promptZh: 'He 係第三身單數，動詞要點變身？',
+              sentence: 'He ___ hiking in autumn.',
+              fullSentence: 'He goes hiking in autumn.',
+              options: ['go', 'goes', 'going'],
+              answer: 'goes',
+              hintZh: 'He / She / It 後面嘅動詞要加 s 或 es，go 要變成 goes！'
+            },
+            {
+              type: 'choice',
+              badge: 'Wh- 問句',
+              visual: { emoji: '🪁🍂', bg: 'from-yellow-100 to-orange-100', label: 'Autumn Activity' },
+              promptZh: '問朋友秋天做啲咩活動，開頭應該用咩字？',
+              sentence: '___ do you do in autumn?',
+              fullSentence: 'What do you do in autumn?',
+              options: ['What', 'Who', 'Where'],
+              answer: 'What',
+              hintZh: '問「做甚麼（什麼活動）」要用 What！'
+            },
+            {
+              type: 'choice',
+              badge: '複數所有格',
+              visual: { emoji: '👾👾', bg: 'from-purple-100 to-pink-100', label: 'Two Twins 孖生精靈' },
+              promptZh: '呢度有兩隻精靈，形容「牠們的」眼睛：',
+              sentence: '___ eyes are small.',
+              fullSentence: 'Their eyes are small.',
+              options: ['Its', 'Their', 'Her'],
+              answer: 'Their',
+              hintZh: '兩隻或以上嘅精靈，「牠們的」要用 Their！'
+            },
+            {
+              type: 'choice',
+              badge: '所有格代名詞',
+              visual: { emoji: '🧚‍♀️✨', bg: 'from-pink-100 to-rose-100', label: 'Fairy Girl 女精靈' },
+              promptZh: '形容女精靈「她的」長腿：',
+              sentence: '___ legs are long.',
+              fullSentence: 'Her legs are long.',
+              options: ['His', 'Her', 'Our'],
+              answer: 'Her',
+              hintZh: '女仔「她的」用 Her；男仔「他的」先用 His！'
+            },
+            {
+              type: 'choice',
+              badge: '季節問答',
+              visual: { emoji: '🍦🏖️', bg: 'from-amber-100 to-sky-100', label: 'Summer Fun' },
+              promptZh: '幫精靈完成問句：',
+              sentence: 'What do you do ___ summer?',
+              fullSentence: 'What do you do in summer?',
+              options: ['in', 'on', 'under'],
+              answer: 'in',
+              hintZh: 'summer 係季節，記住口訣：「季節前面用 in」！'
+            },
+            {
+              type: 'choice',
+              badge: '圖鑑總結',
+              visual: { emoji: '🦊❄️', bg: 'from-indigo-100 to-sky-100', label: 'Snow Fox 雪狐' },
+              promptZh: '睇清楚邊一句完全正確：',
+              sentence: 'Look at the snow fox! ___',
+              fullSentence: 'Its tail is long.',
+              options: ['Its tail is long.', 'It tail is long.', 'Their tail is long.'],
+              answer: 'Its tail is long.',
+              hintZh: '一隻雪狐用 Its（牠的），後面配名詞 tail！'
+            }
+          ]
+        },
+
+        // ------------------------------------------------------------------------
+        // UNIT 2: 「動物真相」是非大搶答
+        // ------------------------------------------------------------------------
+        {
+          id: 'unit2',
+          number: 2,
+          title: '「動物真相」是非大搶答',
+          subtitle: 'Animals: Can / Cannot & Facts',
+          icon: '🐆',
+          theme: {
+            cardBg: 'from-emerald-50 to-teal-100',
+            border: 'border-emerald-300',
+            badge: 'bg-emerald-200 text-emerald-900',
+            btn: 'bg-emerald-500 border-emerald-700 hover:bg-emerald-600'
+          },
+          tags: ['can / cannot', 'Yes, they can.', 'live / eat', 'do not eat'],
+          questions: [
+            {
+              type: 'choice',
+              badge: '能力問答',
+              visual: { emoji: '🦇🌙', bg: 'from-slate-200 to-indigo-100', label: 'Bats 蝙蝠' },
+              promptZh: '蝙蝠識唔識飛呀？揀選正確簡答：',
+              sentence: 'Can bats fly?',
+              fullSentence: 'Can bats fly? Yes, they can.',
+              options: ['Yes, they can.', 'No, they cannot.', 'Yes, it can.'],
+              answer: 'Yes, they can.',
+              hintZh: 'bats 係複數（多過一隻），所以要用 they 答：Yes, they can.'
+            },
+            {
+              type: 'choice',
+              badge: '能力問答',
+              visual: { emoji: '🦓🌿', bg: 'from-lime-100 to-emerald-100', label: 'Zebras 斑馬' },
+              promptZh: '斑馬識唔識飛？',
+              sentence: 'Can zebras fly?',
+              fullSentence: 'Can zebras fly? No, they cannot.',
+              options: ['Yes, they can.', 'No, they cannot.', 'No, he cannot.'],
+              answer: 'No, they cannot.',
+              hintZh: '斑馬唔識飛，而且 zebras 係複數，所以答 No, they cannot.'
+            },
+            {
+              type: 'choice',
+              badge: '動物真相',
+              visual: { emoji: '🐆💧', bg: 'from-amber-100 to-cyan-100', label: 'Leopards 豹' },
+              promptZh: '豹其實好叻游水㗎！揀啱個字：',
+              sentence: 'Leopards ___ swim.',
+              fullSentence: 'Leopards can swim.',
+              options: ['can', 'cannot', 'are'],
+              answer: 'can',
+              hintZh: '表達「能夠／識得」做一件事，用 can + 原形動詞（swim）！'
+            },
+            {
+              type: 'choice',
+              badge: '動物真相',
+              visual: { emoji: '🐇🚫🏊', bg: 'from-rose-100 to-orange-100', label: 'Hares 野兔' },
+              promptZh: '野兔唔識游水，點樣講？',
+              sentence: 'Hares ___ swim.',
+              fullSentence: 'Hares cannot swim.',
+              options: ['can', 'cannot', 'do not'],
+              answer: 'cannot',
+              hintZh: '表達「唔能夠／唔識」游水，要用 cannot！'
+            },
+            {
+              type: 'choice',
+              badge: '居住習性',
+              visual: { emoji: '🐇🪺', bg: 'from-amber-50 to-lime-100', label: 'Hares in Nests' },
+              promptZh: 'Hares 係複數，動詞唔使加 s：',
+              sentence: 'Hares ___ in nests.',
+              fullSentence: 'Hares live in nests.',
+              options: ['live', 'lives', 'living'],
+              answer: 'live',
+              hintZh: 'Hares 係複數（好多隻野兔），所以動詞保持原形 live！'
+            },
+            {
+              type: 'choice',
+              badge: '飲食真相',
+              visual: { emoji: '🐇🌱', bg: 'from-green-100 to-emerald-100', label: 'Grass 草' },
+              promptZh: '野兔食草㗎：',
+              sentence: 'They ___ grass.',
+              fullSentence: 'They eat grass.',
+              options: ['eat', 'eats', 'eating'],
+              answer: 'eat',
+              hintZh: 'They 後面嘅動詞保持原形 eat！'
+            },
+            {
+              type: 'choice',
+              badge: '否定句大挑戰',
+              visual: { emoji: '🐇❌🥩', bg: 'from-red-100 to-orange-100', label: 'No Meat!' },
+              promptZh: '野兔唔食肉，否定句要點寫？',
+              sentence: 'They ___ meat.',
+              fullSentence: 'They do not eat meat.',
+              options: ['do not eat', 'not eat', 'cannot eats'],
+              answer: 'do not eat',
+              hintZh: '講「不食肉」呢類事實否定句，要用 do not + 原形動詞（do not eat）！'
+            },
+            {
+              type: 'choice',
+              badge: '是非糾察',
+              visual: { emoji: '🦇🦟', bg: 'from-violet-100 to-sky-100', label: 'Bat Facts' },
+              promptZh: '邊一句係正確嘅英文問句？',
+              sentence: '___',
+              fullSentence: 'Can bats fly?',
+              options: ['Can bats fly?', 'Can bats flying?', 'Do bats can fly?'],
+              answer: 'Can bats fly?',
+              hintZh: 'Can 問句好簡單：Can + 主語 + 原形動詞（fly）！'
+            }
+          ]
+        },
+
+        // ------------------------------------------------------------------------
+        // UNIT 3: 「指令特工 & 課室糾察」
+        // ------------------------------------------------------------------------
+        {
+          id: 'unit3',
+          number: 3,
+          title: '「指令特工 & 課室糾察」',
+          subtitle: 'Instructions & Must / Must Not',
+          icon: '🚨',
+          theme: {
+            cardBg: 'from-rose-50 to-pink-100',
+            border: 'border-rose-300',
+            badge: 'bg-rose-200 text-rose-900',
+            btn: 'bg-rose-500 border-rose-700 hover:bg-rose-600'
+          },
+          tags: ['Touch / Pull', 'must', 'must not', '原形動詞'],
+          questions: [
+            {
+              type: 'choice',
+              badge: '特工指令',
+              visual: { emoji: '🤚🌳', bg: 'from-green-100 to-lime-100', label: 'Command 指令' },
+              promptZh: '發出指令「摸棵樹」，開頭動詞要點寫？',
+              sentence: '___ the tree.',
+              fullSentence: 'Touch the tree.',
+              options: ['Touch', 'Touching', 'Touches'],
+              answer: 'Touch',
+              hintZh: '指令句（Instructions）一定要用「原形動詞」開頭，唔加 s 或 ing！'
+            },
+            {
+              type: 'choice',
+              badge: '特工指令',
+              visual: { emoji: '🪢💪', bg: 'from-amber-100 to-yellow-100', label: 'Command 指令' },
+              promptZh: '發出指令「拉條繩」：',
+              sentence: '___ the rope.',
+              fullSentence: 'Pull the rope.',
+              options: ['Pull', 'Pulls', 'Pulling'],
+              answer: 'Pull',
+              hintZh: '記住呀！發指令直接用原形動詞 Pull 開頭！'
+            },
+            {
+              type: 'choice',
+              badge: '遊戲規則',
+              stamp: 'MUST',
+              visual: { emoji: '🦘🔢', bg: 'from-sky-100 to-indigo-100', label: 'Hopscotch 跳飛機' },
+              promptZh: '玩跳飛機時必須單腳跳：',
+              sentence: 'You ___ hop on one leg when you play hopscotch.',
+              fullSentence: 'You must hop on one leg when you play hopscotch.',
+              options: ['must', 'must not', 'cannot'],
+              answer: 'must',
+              hintZh: '「必須」遵守嘅規則用 must！'
+            },
+            {
+              type: 'choice',
+              badge: '課室糾察',
+              stamp: 'MUST NOT',
+              visual: { emoji: '🏃‍♂️❌🏫', bg: 'from-rose-100 to-red-100', label: 'Classroom 課室' },
+              promptZh: '唔可以喺課室玩捉伊因：',
+              sentence: 'You ___ play tag in the classroom.',
+              fullSentence: 'You must not play tag in the classroom.',
+              options: ['must', 'must not', 'can'],
+              answer: 'must not',
+              hintZh: '「不可以／禁止」做嘅事要用 must not！'
+            },
+            {
+              type: 'choice',
+              badge: '陷阱防禦',
+              stamp: 'MUST',
+              visual: { emoji: '⚠️🦘', bg: 'from-yellow-100 to-amber-100', label: 'Verb Trap 動詞陷阱' },
+              promptZh: '小心陷阱！must 後面嘅動詞要點寫？',
+              sentence: 'You must ___ on one leg.',
+              fullSentence: 'You must hop on one leg.',
+              options: ['hop', 'hopping', 'hops'],
+              answer: 'hop',
+              hintZh: '超重要！must 同 must not 後面嘅動詞一定要保持原形，唔使加 s 或者 ing！'
+            },
+            {
+              type: 'choice',
+              badge: '陷阱防禦',
+              stamp: 'MUST NOT',
+              visual: { emoji: '🤫📚', bg: 'from-purple-100 to-pink-100', label: 'Library 圖書館' },
+              promptZh: '小心陷阱！must not 後面配邊個動詞？',
+              sentence: 'You must not ___ in the classroom.',
+              fullSentence: 'You must not shout in the classroom.',
+              options: ['shout', 'shouts', 'shouting'],
+              answer: 'shout',
+              hintZh: 'must not 後面同樣要用原形動詞 shout！'
+            },
+            {
+              type: 'choice',
+              badge: '特工指令',
+              visual: { emoji: '🚪👐', bg: 'from-teal-100 to-cyan-100', label: 'Open the door' },
+              promptZh: '老師叫你「開門」，會點講？',
+              sentence: '___ the door, please.',
+              fullSentence: 'Open the door, please.',
+              options: ['Open', 'Opening', 'Opens'],
+              answer: 'Open',
+              hintZh: '指令句用原形動詞 Open 開頭！'
+            },
+            {
+              type: 'choice',
+              badge: '課室糾察',
+              stamp: 'MUST NOT',
+              visual: { emoji: '🚫🏃‍♀️🏫', bg: 'from-red-100 to-rose-200', label: 'Classroom Rules' },
+              promptZh: '揀出文法完全正確嘅課室規則：',
+              sentence: '___',
+              fullSentence: 'You must not run in the classroom.',
+              options: [
+                'You must not run in the classroom.',
+                'You must not running in the classroom.',
+                'You must not runs in the classroom.'
+              ],
+              answer: 'You must not run in the classroom.',
+              hintZh: '答得好！must not + 原形動詞 run 先係滿分寫法！'
+            }
+          ]
+        },
+
+        // ------------------------------------------------------------------------
+        // UNIT 4: 「運動超人」訓練與點名戰 (Part A: Like+-ing / On; Part B: Every/All/Some/No)
+        // ------------------------------------------------------------------------
+        {
+          id: 'unit4',
+          number: 4,
+          title: '「運動超人」訓練與點名戰',
+          subtitle: 'Like + -ing, On + Day & Every/All/Some/No',
+          icon: '🏆',
+          theme: {
+            cardBg: 'from-sky-50 to-indigo-100',
+            border: 'border-sky-300',
+            badge: 'bg-sky-200 text-sky-900',
+            btn: 'bg-sky-500 border-sky-700 hover:bg-sky-600'
+          },
+          tags: ['like + -ing', 'on Monday', 'Every player is', 'All / Some / No'],
+          questions: [
+            // --- PART A: Sports, like + -ing, on + Day ---
+            {
+              type: 'choice',
+              badge: 'Part A · 運動配搭',
+              visual: { emoji: '🎾📅', bg: 'from-lime-100 to-green-100', label: 'Tennis 網球' },
+              promptZh: '球類運動（tennis）要用邊個 -ing 動詞？',
+              sentence: 'I like ___ tennis on Monday.',
+              fullSentence: 'I like playing tennis on Monday.',
+              options: ['playing', 'doing', 'going'],
+              answer: 'playing',
+              hintZh: '球類運動（tennis, volleyball）要用 playing！而且 like 後面要加 -ing！'
+            },
+            {
+              type: 'choice',
+              badge: 'Part A · 運動配搭',
+              visual: { emoji: '🤸‍♂️🏅', bg: 'from-amber-100 to-orange-100', label: 'High Jump 跳高' },
+              promptZh: '跳高（the high jump）要用邊個動詞？',
+              sentence: 'We like ___ the high jump on Tuesday.',
+              fullSentence: 'We like doing the high jump on Tuesday.',
+              options: ['doing', 'playing', 'going'],
+              answer: 'doing',
+              hintZh: '課本重點！跳高要配 doing（doing the high jump）！'
+            },
+            {
+              type: 'choice',
+              badge: 'Part A · 第三身單數',
+              visual: { emoji: '🏊‍♂️☀️', bg: 'from-cyan-100 to-sky-100', label: 'Swimming 游水' },
+              promptZh: '留意主角係 He，而且 swimming 要配邊個字？',
+              sentence: 'He ___ swimming on Sunday.',
+              fullSentence: 'He likes going swimming on Sunday.',
+              options: ['likes going', 'like going', 'likes playing'],
+              answer: 'likes going',
+              hintZh: 'He 後面要用 likes（加 s），而且游水係 going swimming！'
+            },
+            {
+              type: 'choice',
+              badge: 'Part A · 星期介詞',
+              visual: { emoji: '🏐📆', bg: 'from-yellow-100 to-amber-100', label: 'Monday 星期一' },
+              promptZh: '星期一至日前面一定要用邊個介詞？',
+              sentence: 'I like playing volleyball ___ Monday.',
+              fullSentence: 'I like playing volleyball on Monday.',
+              options: ['on', 'in', 'at'],
+              answer: 'on',
+              hintZh: '記住口訣：「季節用 in，星期用 on」！on Monday！'
+            },
+            {
+              type: 'choice',
+              badge: 'Part A · 綜合挑戰',
+              visual: { emoji: '🎾🏐🏊', bg: 'from-indigo-100 to-purple-100', label: 'Weekly Plan' },
+              promptZh: '揀出文法 100% 正確嘅句子：',
+              sentence: '___',
+              fullSentence: 'He likes playing tennis on Monday.',
+              options: [
+                'He likes playing tennis on Monday.',
+                'He like play tennis in Monday.',
+                'He likes play tennis on Monday.'
+              ],
+              answer: 'He likes playing tennis on Monday.',
+              hintZh: '滿分！He likes + playing（-ing）+ on Monday 三關全過！'
+            },
+
+            // --- PART B: Team Roll Call (Visual Quantifiers: Every / All / Some / No) ---
+            {
+              type: 'quantifier',
+              badge: 'Part B · 球隊點名戰',
+              players: [
+                { emoji: '🧍‍♂️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♀️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♂️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♀️', tag: 'Tall', tall: true }
+              ],
+              promptZh: '睇下呢 4 個球員全部都好高！用 Every 點樣講？',
+              sentence: '___',
+              fullSentence: 'Every player is tall.',
+              options: [
+                'Every player is tall.',
+                'Every players are tall.',
+                'Every player are tall.'
+              ],
+              answer: 'Every player is tall.',
+              hintZh: '記住呀！Every 係「孤獨精」，後面一定要配單數 player 同 is！'
+            },
+            {
+              type: 'quantifier',
+              badge: 'Part B · 球隊點名戰',
+              players: [
+                { emoji: '🧍‍♂️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♀️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♂️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♀️', tag: 'Tall', tall: true }
+              ],
+              promptZh: '4 個球員全部都高，今次用 All 點樣講？',
+              sentence: '___',
+              fullSentence: 'All the players are tall.',
+              options: [
+                'All the players are tall.',
+                'All player is tall.',
+                'All the player are tall.'
+              ],
+              answer: 'All the players are tall.',
+              hintZh: 'All the 後面要配複數 players 同 are：All the players are tall.'
+            },
+            {
+              type: 'quantifier',
+              badge: 'Part B · 球隊點名戰',
+              players: [
+                { emoji: '🧍‍♂️', tag: 'Tall', tall: true },
+                { emoji: '🧍‍♀️', tag: 'Tall', tall: true },
+                { emoji: '🧒', tag: 'Short', tall: false },
+                { emoji: '👧', tag: 'Short', tall: false }
+              ],
+              promptZh: '睇清楚！只有 2 個球員高（部分球員高）：',
+              sentence: '___',
+              fullSentence: 'Some players are tall.',
+              options: [
+                'Some players are tall.',
+                'Every player is tall.',
+                'No players are tall.'
+              ],
+              answer: 'Some players are tall.',
+              hintZh: '得部分球員高（唔係全部），要用 Some players are tall.'
+            },
+            {
+              type: 'quantifier',
+              badge: 'Part B · 球隊點名戰',
+              players: [
+                { emoji: '🧒', tag: 'Short', tall: false },
+                { emoji: '👧', tag: 'Short', tall: false },
+                { emoji: '🧒', tag: 'Short', tall: false },
+                { emoji: '👧', tag: 'Short', tall: false }
+              ],
+              promptZh: '一個高嘅球員都冇（0 / 4）：',
+              sentence: '___',
+              fullSentence: 'No players are tall.',
+              options: [
+                'No players are tall.',
+                'Some players are tall.',
+                'All the players are tall.'
+              ],
+              answer: 'No players are tall.',
+              hintZh: '一個都冇要用 No，而且配複數 players are：No players are tall.'
+            },
+            {
+              type: 'quantifier',
+              badge: 'Part B · 終極點名',
+              players: [
+                { emoji: '🧢', tag: 'Hat', tall: true },
+                { emoji: '🧢', tag: 'Hat', tall: true },
+                { emoji: '🧢', tag: 'Hat', tall: true },
+                { emoji: '🧢', tag: 'Hat', tall: true }
+              ],
+              promptZh: '最後一題！4 個球員全部有戴帽，邊句文法啱？',
+              sentence: '___',
+              fullSentence: 'Every player has a hat.',
+              options: [
+                'Every player has a hat.',
+                'Every players have a hat.',
+                'All player is happy.'
+              ],
+              answer: 'Every player has a hat.',
+              hintZh: '太叻啦！Every 後面永遠用單數（Every player），動詞都用單數（has / is）！'
+            }
+          ]
+        },
+
+        // ------------------------------------------------------------------------
+        // UNIT 5: 「夢想職業拯救隊」 (Want to be, Jobs & Object Pronouns)
+        // ------------------------------------------------------------------------
+        {
+          id: 'unit5',
+          number: 5,
+          title: '「夢想職業拯救隊」',
+          subtitle: 'Dream Jobs, Want to be & Object Pronouns',
+          icon: '👩‍⚕️',
+          theme: {
+            cardBg: 'from-violet-50 to-purple-100',
+            border: 'border-violet-300',
+            badge: 'bg-violet-200 text-violet-900',
+            btn: 'bg-violet-500 border-violet-700 hover:bg-violet-600'
+          },
+          tags: ['want to be', 'What does...?', 'him / her / them', 'us / it'],
+          questions: [
+            {
+              type: 'choice',
+              badge: '夢想大訪問',
+              visual: { emoji: '👩‍🏫📚', bg: 'from-amber-100 to-yellow-100', label: 'Teacher 老師' },
+              promptZh: '問朋友大個想做咩職業，應該點講？',
+              sentence: 'What do you ___? I want to be a teacher.',
+              fullSentence: 'What do you want to be? I want to be a teacher.',
+              options: ['want to be', 'wants to be', 'wanting to be'],
+              answer: 'want to be',
+              hintZh: '喺 do you 後面要用原形動詞 want to be！'
+            },
+            {
+              type: 'choice',
+              badge: '第三身問句',
+              visual: { emoji: '👦🩺', bg: 'from-sky-100 to-cyan-100', label: 'Kenny' },
+              promptZh: '問 Kenny（第三身單數）想做咩，要用邊個助動詞？',
+              sentence: 'What ___ Kenny want to be?',
+              fullSentence: 'What does Kenny want to be?',
+              options: ['does', 'do', 'is'],
+              answer: 'does',
+              hintZh: 'Kenny 係單數男仔（He），問句要用 does：What does Kenny want to be?'
+            },
+            {
+              type: 'choice',
+              badge: '第三身答句',
+              visual: { emoji: '👨‍⚕️🏥', bg: 'from-emerald-100 to-teal-100', label: 'Doctor 醫生' },
+              promptZh: '答句主角係 He，記住動詞要變身！',
+              sentence: 'He ___ a doctor.',
+              fullSentence: 'He wants to be a doctor.',
+              options: ['wants to be', 'want to be', 'want be'],
+              answer: 'wants to be',
+              hintZh: '問句有 does 所以用 want，但答句 He 後面要加 s，變成 wants to be！'
+            },
+            {
+              type: 'choice',
+              badge: '職業職責',
+              visual: { emoji: '👩‍⚕️💊', bg: 'from-pink-100 to-rose-100', label: 'Nurse 護士' },
+              promptZh: '護士照顧病人，She 後面嘅動詞要點寫？',
+              sentence: 'She ___ after sick people.',
+              fullSentence: 'She looks after sick people.',
+              options: ['looks', 'look', 'looking'],
+              answer: 'looks',
+              hintZh: 'She 係第三身單數，動詞要加 s：looks after（照顧）！'
+            },
+            {
+              type: 'choice',
+              badge: '職業職責',
+              visual: { emoji: '🧑‍🚒🔥', bg: 'from-orange-100 to-red-100', label: 'Fireman 消防員' },
+              promptZh: '消防員負責救火（put out fires）：',
+              sentence: 'He ___ out fires.',
+              fullSentence: 'He puts out fires.',
+              options: ['puts', 'put', 'putting'],
+              answer: 'puts',
+              hintZh: 'He 後面嘅動詞要加 s，所以係 puts out fires！'
+            },
+            {
+              type: 'choice',
+              badge: '代名詞變身術',
+              visual: { emoji: '👨‍⚕️💊🤒', bg: 'from-violet-100 to-indigo-100', label: 'the sick people → ?' },
+              promptZh: '睇清楚黃色字！動詞 gives 後面要用邊個代名詞代表「病人們」？',
+              sentence: 'The doctor helps [[the sick people]]. He gives ___ pills.',
+              fullSentence: 'The doctor helps the sick people. He gives them pills.',
+              options: ['them', 'they', 'him'],
+              answer: 'them',
+              hintZh: 'the sick people 係複數（他們），放喺動詞 gives 後面要變身成受格 them！'
+            },
+            {
+              type: 'choice',
+              badge: '代名詞變身術',
+              visual: { emoji: '👮‍♀️🏃‍♂️', bg: 'from-blue-100 to-sky-100', label: 'the tall man → ?' },
+              promptZh: '女警追住個高大男人！catches 後面要變身做邊個字？',
+              sentence: 'The policewoman runs after [[the tall man]]. She catches ___.',
+              fullSentence: 'The policewoman runs after the tall man. She catches him.',
+              options: ['him', 'he', 'her'],
+              answer: 'him',
+              hintZh: 'the tall man 係單數男仔，放喺動詞 catches 後面要變身成 him（唔好用 he）！'
+            },
+            {
+              type: 'choice',
+              badge: '代名詞變身術',
+              visual: { emoji: '👩‍⚕️👧', bg: 'from-rose-100 to-pink-100', label: 'the little girl → ?' },
+              promptZh: '護士照顧小女孩，looks after 後面用邊個代名詞？',
+              sentence: 'The nurse helps [[the little girl]]. She looks after ___.',
+              fullSentence: 'The nurse helps the little girl. She looks after her.',
+              options: ['her', 'she', 'him'],
+              answer: 'her',
+              hintZh: 'the little girl 係單數女仔，放喺動詞後面要變身成 her！'
+            },
+            {
+              type: 'choice',
+              badge: '代名詞變身術',
+              visual: { emoji: '👩‍🍳🍽️👦👧', bg: 'from-amber-100 to-orange-100', label: 'my brother and me → ?' },
+              promptZh: '媽媽煮飯俾「哥哥同我」（我們），gives 後面用咩字？',
+              sentence: 'My mum cooks for [[my brother and me]]. She gives ___ dinner.',
+              fullSentence: 'My mum cooks for my brother and me. She gives us dinner.',
+              options: ['us', 'we', 'them'],
+              answer: 'us',
+              hintZh: 'my brother and me 即係「我們」，放喺動詞 gives 後面要變身成 us！'
+            },
+            {
+              type: 'choice',
+              badge: '代名詞變身術',
+              visual: { emoji: '👨‍⚕️🐶', bg: 'from-lime-100 to-emerald-100', label: 'the sick dog → ?' },
+              promptZh: '獸醫檢查一隻病咗嘅狗仔，checks 後面用邊個字？',
+              sentence: 'The vet helps [[the sick dog]]. He checks ___.',
+              fullSentence: 'The vet helps the sick dog. He checks it.',
+              options: ['it', 'them', 'him'],
+              answer: 'it',
+              hintZh: 'the sick dog 係一隻動物，放喺動詞 checks 後面用 it！'
+            }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 5. PRE-GAME CHINESE TEACHING LESSONS (開戰前小課堂 · 中文教學篇幅)
+     * ============================================================================
+     */
+    const LESSON_DATA = {
+      unit1: {
+        teacherIntro: '哈囉！出發收集「四季精靈」之前，豆豆老師先用 1 分鐘教你 3 個必勝文法秘笈！記實佢就實拎 3 粒星！',
+        cards: [
+          {
+            icon: '🌤️',
+            color: 'bg-amber-50',
+            title: '秘笈 1：四季前面一定用 in！',
+            ruleZh: '講春天、夏天、秋天、冬天做咩活動，季節前面一定要加介詞 <b>in</b>（唔好用 on 或 at）。',
+            examples: [
+              { en: 'I go to the beach in summer.', zh: '我喺夏天去沙灘。' },
+              { en: 'What do you do in autumn?', zh: '你喺秋天做啲咩？' }
+            ]
+          },
+          {
+            icon: '✨',
+            color: 'bg-pink-50',
+            title: '秘笈 2：形容外貌用「誰的」所有格',
+            ruleZh: '分清楚精靈數量同性別：<br>• 1 隻動物／精靈「牠的」→ <b>Its</b>（千祈唔好加撇號！）<br>• 2 隻或以上「牠們的」→ <b>Their</b><br>• 女仔「她的」→ <b>Her</b> ／ 男仔「他的」→ <b>His</b>',
+            examples: [
+              { en: 'Its body is white.', zh: '牠的身體是白色的。' },
+              { en: 'Their eyes are small.', zh: '牠們的眼睛細細粒。' }
+            ]
+          },
+          {
+            icon: '🦸',
+            color: 'bg-sky-50',
+            title: '秘笈 3：He / She / It 動詞要變身 + 問句用 What',
+            ruleZh: '主角係 <b>He / She / It</b>（單數一個人），後面嘅動詞要加 s 或 es（例如 <b>go → goes</b>）！問「做什麼活動」開頭用 <b>What</b>。',
+            examples: [
+              { en: 'He goes hiking in autumn.', zh: '他喺秋天去行山。' }
+            ]
+          }
+        ],
+        tipZh: '考試小陷阱：形容 1 隻精靈係「Its tail」（牠的尾巴），唔好寫錯做「It tail」呀！'
+      },
+
+      unit2: {
+        teacherIntro: '歡迎嚟到動物真相館！開始是非大搶答之前，一齊學識點樣用英文講動物「識唔識做」同埋「生活習性」！',
+        cards: [
+          {
+            icon: '🐆',
+            color: 'bg-emerald-50',
+            title: '秘笈 1：can（識得）vs cannot（唔識）',
+            ruleZh: '講動物嘅能力用 <b>can</b>（能夠）或者 <b>cannot</b>（唔能夠），後面一定要配<b>原形動詞</b>（唔加 s 或 ing）！',
+            examples: [
+              { en: 'Leopards can swim.', zh: '豹識游水。' },
+              { en: 'Hares cannot swim.', zh: '野兔唔識游水。' }
+            ]
+          },
+          {
+            icon: '🦇',
+            color: 'bg-indigo-50',
+            title: '秘笈 2：Can 問句同複數簡答',
+            ruleZh: '問問題將 <b>Can</b> 放最前（Can + 動物 + 原形動詞？）。因為題目講好多隻動物（如 bats, zebras），答句要配 <b>they</b>！',
+            examples: [
+              { en: 'Can bats fly? Yes, they can.', zh: '蝙蝠識唔識飛？識呀。' },
+              { en: 'Can zebras fly? No, they cannot.', zh: '斑馬識唔識飛？唔識呀。' }
+            ]
+          },
+          {
+            icon: '🐇',
+            color: 'bg-amber-50',
+            title: '秘笈 3：講事實同否定句（do not + 原形）',
+            ruleZh: '複數動物（Hares / They）講習慣時，動詞保持原形（<b>live / eat</b>）。講「唔食」要用 <b>do not + 原形動詞</b>！',
+            examples: [
+              { en: 'Hares live in nests. They eat grass.', zh: '野兔住喺巢度，牠們食草。' },
+              { en: 'They do not eat meat.', zh: '牠們唔食肉。' }
+            ]
+          }
+        ],
+        tipZh: '考試小陷阱：「唔食肉」要寫 <b>do not eat</b>，千祈唔好漏咗個 do 字呀！'
+      },
+
+      unit3: {
+        teacherIntro: '立正！準備做「指令特工 & 課室糾察」啦！豆豆老師先教你發號施令同埋立規矩嘅黃金法則！',
+        cards: [
+          {
+            icon: '📣',
+            color: 'bg-amber-50',
+            title: '秘笈 1：特工指令句（用原形動詞開頭）',
+            ruleZh: '發出指令叫人做動作（例如摸棵樹、拉條繩、開門），句子開頭直接用<b>原形動詞</b>，唔使加 s，亦唔使加 ing！',
+            examples: [
+              { en: 'Touch the tree.', zh: '摸一摸棵樹。' },
+              { en: 'Pull the rope.', zh: '拉條繩。' }
+            ]
+          },
+          {
+            icon: '🚦',
+            color: 'bg-rose-50',
+            title: '秘笈 2：must（必須）vs must not（禁止）',
+            ruleZh: '• 規則要求「必須做」→ 用 <b>You must ...</b> ✅<br>• 課室規矩「唔可以做」→ 用 <b>You must not ...</b> ❌',
+            examples: [
+              { en: 'You must hop on one leg.', zh: '你必須單腳跳。' },
+              { en: 'You must not play tag in the classroom.', zh: '你唔可以喺課室玩捉伊因。' }
+            ]
+          },
+          {
+            icon: '🛡️',
+            color: 'bg-sky-50',
+            title: '秘笈 3：防陷阱咒語！must 後面用原形',
+            ruleZh: '無論係 <b>must</b> 定 <b>must not</b>，後面跟住嘅動詞永遠保持<b>原形</b>（hop / shout / run），絕對唔加 s 或者 ing！',
+            examples: [
+              { en: 'You must not run in the classroom.', zh: '你唔可以喺課室跑步。' }
+            ]
+          }
+        ],
+        tipZh: '考試小陷阱：見到 must / must not，即刻搵「最乾淨、無 s 無 ing」嘅原形動詞！'
+      },
+
+      unit4: {
+        teacherIntro: '運動超人集合！呢關有 Part A（運動喜好）同 Part B（球隊點名戰），睇完呢 3 張秘笈卡就變身全能運動王！',
+        cards: [
+          {
+            icon: '🎾',
+            color: 'bg-sky-50',
+            title: '秘笈 1：like + 動詞-ing，三大運動配搭',
+            ruleZh: '講鍾意做咩運動，<b>like</b>（He/She 用 <b>likes</b>）後面要加 <b>-ing</b>：<br>• 球類 → <b>playing</b> tennis / volleyball<br>• 跳高 → <b>doing</b> the high jump<br>• 游水 → <b>going</b> swimming',
+            examples: [
+              { en: 'We like doing the high jump.', zh: '我哋鍾意跳高。' },
+              { en: 'He likes going swimming.', zh: '佢鍾意去游水。' }
+            ]
+          },
+          {
+            icon: '📅',
+            color: 'bg-amber-50',
+            title: '秘笈 2：星期前面用 on！',
+            ruleZh: '超易記口訣：「季節前面用 <b>in</b>，星期前面用 <b>on</b>！」星期一至日（Monday ~ Sunday）前面全部用 <b>on</b>。',
+            examples: [
+              { en: 'I like playing tennis on Monday.', zh: '我鍾意星期一打網球。' }
+            ]
+          },
+          {
+            icon: '👥',
+            color: 'bg-emerald-50',
+            title: '秘笈 3：球隊點名四兄弟（Every / All / Some / No）',
+            ruleZh: '• <b>Every</b> 係「孤獨精」→ 配<b>單數</b>名詞同動詞（Every player <b>is / has</b>）<br>• <b>All the</b>（全部）/ <b>Some</b>（部分）/ <b>No</b>（一個都冇）→ 配<b>複數</b>（players <b>are</b>）！',
+            examples: [
+              { en: 'Every player is tall.', zh: '每一個球員都高。' },
+              { en: 'All the players are tall.', zh: '全部球員都高。' },
+              { en: 'Some players are tall. / No players are tall.', zh: '部分球員高 ／ 冇球員高。' }
+            ]
+          }
+        ],
+        tipZh: '考試小陷阱：Every 雖然解「每一個」，但英文文法當佢係單數，一定要配 player is / has！'
+      },
+
+      unit5: {
+        teacherIntro: '夢想職業拯救隊準備出動！呢關除咗學問「大個想做咩」，仲有超好玩嘅「代名詞變身術」，快啲一齊練熟佢！',
+        cards: [
+          {
+            icon: '🌟',
+            color: 'bg-violet-50',
+            title: '秘笈 1：問答夢想職業（do vs does）',
+            ruleZh: '• 問你（you）→ What <b>do</b> you <b>want to be</b>? → I <b>want to be</b> a...<br>• 問第三身（如 Kenny）→ What <b>does</b> Kenny <b>want to be</b>? → 答句要加 s：He <b>wants to be</b> a...',
+            examples: [
+              { en: 'What does Kenny want to be?', zh: 'Kenny 想做咩職業？' },
+              { en: 'He wants to be a doctor.', zh: '佢想做醫生。' }
+            ]
+          },
+          {
+            icon: '👩‍⚕️',
+            color: 'bg-pink-50',
+            title: '秘笈 2：講職業職責（He / She 動詞加 s）',
+            ruleZh: '介紹唔同職業做啲咩，主角係 He 或 She，動詞記得加 s：<b>looks after</b>（照顧）、<b>puts out fires</b>（救火）。',
+            examples: [
+              { en: 'She looks after sick people.', zh: '佢照顧病人。' },
+              { en: 'He puts out fires.', zh: '佢負責救火。' }
+            ]
+          },
+          {
+            icon: '🪄',
+            color: 'bg-amber-50',
+            title: '秘笈 3：代名詞變身術（放喺動詞後面！）',
+            ruleZh: '當人或動物放喺動詞後面（例如 helps / gives / catches 後面），要變身成「受格代名詞」：<br>• 男仔 he → <b>him</b>　• 女仔 she → <b>her</b>　• 動物 it → <b>it</b><br>• 我們 we → <b>us</b>　• 他們 they → <b>them</b>',
+            examples: [
+              { en: 'He gives them pills.', zh: '佢俾藥丸佢哋（病人們）。' },
+              { en: 'She catches him.', zh: '佢捉住佢（高大男人）。' }
+            ]
+          }
+        ],
+        tipZh: '考試小陷阱：動詞後面千祈唔好放 he / she / we / they，要即刻變身做 him / her / us / them！'
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 6. CHARACTER LEVELING SYSTEM (角色升級系統：小燈塔探險熊「豆豆」)
+     * ============================================================================
+     */
+    const HERO_LEVELS = [
+      { level: 1, minXp: 0, title: '新手探險家', enTitle: 'Rookie Explorer', gear: '黃色領巾 + 小背包', desc: '豆豆啱啱展開英文大冒險，答題儲經驗值就可以進化！' },
+      { level: 2, minXp: 80, title: '單字小偵探', enTitle: 'Word Detective', gear: '偵探帽 + 放大鏡', desc: '豆豆戴上偵探帽同放大鏡，搵英文線索話咁易！' },
+      { level: 3, minXp: 180, title: '文法小騎士', enTitle: 'Grammar Knight', gear: '紅色披風 + 星星徽章', desc: '豆豆披上勇敢紅披風，文法陷阱完全難佢唔到！' },
+      { level: 4, minXp: 320, title: '英語大魔導師', enTitle: 'English Mage', gear: '星空魔法帽 + 發光魔杖', desc: '豆豆學識咗英語魔法，揮一揮魔杖就解開難題！' },
+      { level: 5, minXp: 500, title: '燈塔大博士', enTitle: 'Lighthouse Doctor', gear: '黃金皇冠 + 閃耀光環', desc: '傳說級最高形態！你同豆豆係 Lighthouse 4 英文大博士！' }
+    ];
+
+    function getHeroLevelInfo(xp) {
+      let current = HERO_LEVELS[0];
+      let next = HERO_LEVELS[1];
+      for (let i = 0; i < HERO_LEVELS.length; i++) {
+        if (xp >= HERO_LEVELS[i].minXp) {
+          current = HERO_LEVELS[i];
+          next = HERO_LEVELS[i + 1] || null;
+        }
+      }
+      const progressPct = next
+        ? Math.min(100, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100))
+        : 100;
+      return { current, next, progressPct };
+    }
+
+    /**
+     * ============================================================================
+     * 7. CARTOON ILLUSTRATION ENGINE (手繪感 SVG 卡通插畫引擎)
+     * ============================================================================
+     */
+    const CartoonArt = {
+      // Adorable evolving hero mascot "豆豆" (Doudou the Lighthouse Bear)
+      hero(level = 1, mood = 'idle') {
+        const isHappy = mood === 'happy';
+        const isThink = mood === 'thinking';
+        const isTeach = mood === 'teach';
+
+        // Aura for Lv.5
+        const aura = level >= 5 ? `
+          <circle cx="80" cy="82" r="68" fill="#fef08a" opacity="0.55" />
+          <g fill="#f59e0b">
+            <path d="M22 36 L25 43 L32 46 L25 49 L22 56 L19 49 L12 46 L19 43 Z"/>
+            <path d="M138 34 L141 41 L148 44 L141 47 L138 54 L135 47 L128 44 L135 41 Z"/>
+          </g>
+        ` : '';
+
+        // Cape for Lv.3+
+        const cape = level >= 3 ? `
+          <path d="M40 104 Q24 134 32 152 L128 152 Q136 134 120 104 Z" fill="${level >= 4 ? '#7c3aed' : '#ef4444'}" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+        ` : '';
+
+        // Headgear by level
+        let hat = '';
+        if (level === 2) {
+          // Detective cap
+          hat = `
+            <path d="M42 54 Q80 20 118 54 Z" fill="#b45309" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M34 54 Q80 46 126 54 Q80 62 34 54 Z" fill="#92400e" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="80" cy="31" r="5" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+          `;
+        } else if (level === 3) {
+          // Knight headband + star
+          hat = `
+            <rect x="44" y="45" width="72" height="12" rx="6" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+            <polygon points="80,38 83,46 91,46 85,51 87,59 80,54 73,59 75,51 69,46 77,46" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+          `;
+        } else if (level === 4) {
+          // Wizard hat
+          hat = `
+            <path d="M45 52 L82 8 L115 52 Z" fill="#6d28d9" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="80" cy="52" rx="46" ry="9" fill="#7c3aed" stroke="#1e293b" stroke-width="3.5"/>
+            <polygon points="80,26 83,33 90,33 84,37 86,44 80,40 74,44 76,37 70,33 77,33" fill="#fde047"/>
+          `;
+        } else if (level >= 5) {
+          // Royal Golden Crown
+          hat = `
+            <path d="M50 48 L54 22 L68 35 L80 16 L92 35 L106 22 L110 48 Z" fill="#facc15" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="80" cy="36" r="4.5" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="63" cy="39" r="3.5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="97" cy="39" r="3.5" fill="#34d399" stroke="#1e293b" stroke-width="2"/>
+          `;
+        }
+
+        // Accessory in paw
+        let prop = '';
+        if (isTeach) {
+          // Pointer stick
+          prop = `<line x1="120" y1="115" x2="148" y2="80" stroke="#92400e" stroke-width="4" stroke-linecap="round"/><circle cx="149" cy="79" r="5" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>`;
+        } else if (level === 2) {
+          // Magnifying glass
+          prop = `
+            <line x1="126" y1="120" x2="142" y2="136" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="118" cy="112" r="13" fill="#bae6fd" stroke="#1e293b" stroke-width="3.5"/>
+            <path d="M112 108 Q116 104 122 107" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          `;
+        } else if (level === 4) {
+          // Magic wand
+          prop = `
+            <line x1="120" y1="128" x2="142" y2="96" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="143,82 146,91 155,91 148,96 150,105 143,100 136,105 138,96 131,91 140,91" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+          `;
+        } else if (level >= 5) {
+          // Mini trophy
+          prop = `
+            <path d="M122 105 H144 L140 122 Q133 128 126 122 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+            <rect x="129" y="124" width="8" height="7" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/>
+            <rect x="124" y="131" width="18" height="5" rx="2" fill="#92400e" stroke="#1e293b" stroke-width="2"/>
+          `;
+        }
+
+        // Eyes & mouth by mood
+        const eyes = isHappy
+          ? `<path d="M58 76 Q64 69 70 76" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+             <path d="M90 76 Q96 69 102 76" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>`
+          : `<circle cx="64" cy="75" r="5" fill="#1e293b"/><circle cx="62.5" cy="73.5" r="1.8" fill="#ffffff"/>
+             <circle cx="96" cy="75" r="5" fill="#1e293b"/><circle cx="94.5" cy="73.5" r="1.8" fill="#ffffff"/>`;
+
+        const glasses = isTeach ? `
+          <circle cx="64" cy="75" r="11" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="96" cy="75" r="11" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="75" y1="75" x2="85" y2="75" stroke="#1e293b" stroke-width="2.5"/>
+        ` : '';
+
+        const mouth = isHappy
+          ? `<path d="M71 91 Q80 102 89 91 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2.5"/>`
+          : isThink
+            ? `<path d="M74 94 Q80 91 86 94" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+               <path d="M114 58 Q119 66 114 70 Q109 66 114 58 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>`
+            : `<path d="M72 91 Q80 98 88 91" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>`;
+
+        const shirtColor = ['#38bdf8', '#f59e0b', '#fb7185', '#a78bfa', '#facc15'][Math.min(level - 1, 4)];
+
+        return `
+          <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-sm">
+            ${aura}
+            ${cape}
+            <!-- Ears -->
+            <circle cx="46" cy="50" r="14" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+            <circle cx="46" cy="50" r="7" fill="#fde68a"/>
+            <circle cx="114" cy="50" r="14" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+            <circle cx="114" cy="50" r="7" fill="#fde68a"/>
+            <!-- Body / Shirt -->
+            <rect x="46" y="102" width="68" height="46" rx="22" fill="${shirtColor}" stroke="#1e293b" stroke-width="3.5"/>
+            <!-- Explorer Neckerchief -->
+            <path d="M58 106 L80 124 L102 106 Z" fill="#fde047" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Star Badge on Shirt -->
+            <circle cx="80" cy="134" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <text x="80" y="138" text-anchor="middle" font-size="9" font-weight="900" fill="#1e293b">${level}</text>
+            <!-- Paws -->
+            <circle cx="42" cy="${isHappy ? 104 : 122}" r="11" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+            <circle cx="118" cy="${isHappy ? 104 : 122}" r="11" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="78" rx="38" ry="34" fill="#f59e0b" stroke="#1e293b" stroke-width="3.5"/>
+            <!-- Snout -->
+            <ellipse cx="80" cy="89" rx="18" ry="13" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/>
+            <ellipse cx="80" cy="84" rx="6" ry="4" fill="#1e293b"/>
+            <!-- Cheeks -->
+            <ellipse cx="53" cy="86" rx="6.5" ry="4" fill="#fda4af" opacity="0.8"/>
+            <ellipse cx="107" cy="86" rx="6.5" ry="4" fill="#fda4af" opacity="0.8"/>
+            ${eyes}
+            ${glasses}
+            ${mouth}
+            ${hat}
+            ${prop}
+          </svg>
+        `;
+      },
+
+      // Unit Card Cartoon Emblem Illustrations
+      unitEmblem(unitId) {
+        const svgs = {
+          unit1: `
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+              <!-- Cute Flower Fairy Sprite -->
+              <circle cx="40" cy="24" r="9" fill="#fda4af" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="54" cy="36" r="9" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="49" cy="53" r="9" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="31" cy="53" r="9" fill="#7dd3fc" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="26" cy="36" r="9" fill="#86efac" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="40" cy="41" r="14" fill="#fffbeb" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="35" cy="39" r="2.2" fill="#1e293b"/>
+              <circle cx="45" cy="39" r="2.2" fill="#1e293b"/>
+              <path d="M36 45 Q40 49 44 45" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          unit2: `
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#d1fae5" stroke="#1e293b" stroke-width="3"/>
+              <!-- Cute Cartoon Leopard -->
+              <circle cx="24" cy="26" r="8" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="56" cy="26" r="8" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+              <ellipse cx="40" cy="44" rx="22" ry="19" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="28" cy="36" r="2.5" fill="#92400e"/>
+              <circle cx="52" cy="36" r="2.5" fill="#92400e"/>
+              <circle cx="40" cy="30" r="2.5" fill="#92400e"/>
+              <ellipse cx="40" cy="50" rx="10" ry="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="37,47 43,47 40,51" fill="#1e293b"/>
+              <circle cx="33" cy="42" r="2.8" fill="#1e293b"/>
+              <circle cx="47" cy="42" r="2.8" fill="#1e293b"/>
+              <path d="M36 53 Q40 56 44 53" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          unit3: `
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+              <!-- Cute Rule Prefect Shield & Check/Cross -->
+              <path d="M40 14 L62 23 V42 C62 55 52 64 40 68 C28 64 18 55 18 42 V23 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M40 20 L56 27 V41 C56 51 49 58 40 61 C31 58 24 51 24 41 V27 Z" fill="#ffffff"/>
+              <path d="M31 41 L38 48 L51 33" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+          unit4: `
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#e0f2fe" stroke="#1e293b" stroke-width="3"/>
+              <!-- Cartoon Golden Trophy -->
+              <path d="M24 22 H56 L52 44 C50 51 45 54 40 54 C35 54 30 51 28 44 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M24 26 H16 C16 36 21 40 27 40" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M56 26 H64 C64 36 59 40 53 40" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+              <rect x="36" y="54" width="8" height="8" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="27" y="61" width="26" height="6" rx="3" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/>
+              <polygon points="40,28 42.5,34 49,34 43.8,38 45.8,44 40,40.5 34.2,44 36.2,38 31,34 37.5,34" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+            </svg>`,
+          unit5: `
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#ede9fe" stroke="#1e293b" stroke-width="3"/>
+              <!-- Cartoon Hero Medkit / Dream Star -->
+              <rect x="18" y="28" width="44" height="32" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>
+              <path d="M31 28 V22 C31 19 33 17 36 17 H44 C47 17 49 19 49 22 V28" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+              <rect x="36" y="34" width="8" height="20" rx="2" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+              <rect x="30" y="40" width="20" height="8" rx="2" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+            </svg>`
+        };
+        return svgs[unitId] || svgs.unit1;
+      },
+
+      // Cartoon Player SVG for Unit 4 Part B (Team Roll Call)
+      teamPlayer(p, idx) {
+        const isTall = p.tall;
+        const hasHat = p.tag === 'Hat';
+        const jerseyColors = ['#38bdf8', '#fb7185', '#34d399', '#fbbf24'];
+        const jersey = jerseyColors[idx % jerseyColors.length];
+        const heightClass = isTall ? 'h-24 sm:h-28' : 'h-16 sm:h-20';
+
+        return `
+          <div class="flex flex-col items-center justify-end bg-white rounded-2xl p-2 border-[2.5px] border-slate-800 shadow-[0_3px_0_#1e293b]">
+            <div class="w-full flex items-end justify-center h-28 sm:h-32">
+              <svg viewBox="0 0 70 ${isTall ? 110 : 78}" class="${heightClass} w-auto">
+                ${hasHat ? `
+                  <path d="M18 22 Q35 6 52 22 Z" fill="#2563eb" stroke="#1e293b" stroke-width="2.5"/>
+                  <path d="M14 22 H58" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                ` : `
+                  <path d="M18 22 Q35 8 52 22" fill="#78350f" stroke="#1e293b" stroke-width="2.5"/>
+                `}
+                <!-- Head -->
+                <circle cx="35" cy="28" r="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2.8"/>
+                <circle cx="30" cy="27" r="2" fill="#1e293b"/>
+                <circle cx="40" cy="27" r="2" fill="#1e293b"/>
+                <path d="M31 33 Q35 37 39 33" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Jersey Body -->
+                <rect x="20" y="43" width="30" height="${isTall ? 34 : 20}" rx="8" fill="${jersey}" stroke="#1e293b" stroke-width="2.8"/>
+                <text x="35" y="${isTall ? 65 : 57}" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">${idx + 1}</text>
+                <!-- Legs -->
+                <line x1="28" y1="${isTall ? 77 : 63}" x2="28" y2="${isTall ? 104 : 74}" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="42" y1="${isTall ? 77 : 63}" x2="42" y2="${isTall ? 104 : 74}" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-en text-[11px] sm:text-xs font-black px-2.5 py-0.5 mt-1 rounded-full border-2 border-slate-800 ${
+              hasHat ? 'bg-blue-200 text-blue-950' : isTall ? 'bg-emerald-200 text-emerald-950' : 'bg-amber-200 text-amber-950'
+            }">
+              ${p.tag}
+            </span>
+          </div>
+        `;
+      },
+
+      // Cartoon Scene Frame for Standard Question Cards
+      questionScene(q, unitNumber) {
+        const bgDecor = {
+          1: `<path d="M0 95 Q80 65 180 90 T360 85 L360 120 L0 120 Z" fill="#86efac" opacity="0.55"/>
+              <circle cx="320" cy="26" r="14" fill="#fde047" stroke="#1e293b" stroke-width="2"/>`,
+          2: `<path d="M0 100 Q100 72 210 95 T360 88 L360 120 L0 120 Z" fill="#34d399" opacity="0.45"/>
+              <circle cx="42" cy="28" r="12" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>`,
+          3: `<rect x="24" y="14" width="312" height="84" rx="12" fill="#065f46" opacity="0.12" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 4"/>`,
+          4: `<path d="M0 92 H360 V120 H0 Z" fill="#4ade80" opacity="0.45"/>
+              <line x1="0" y1="92" x2="360" y2="92" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 6"/>`,
+          5: `<rect x="20" y="60" width="36" height="60" rx="4" fill="#c4b5fd" opacity="0.5"/>
+              <rect x="300" y="48" width="40" height="72" rx="4" fill="#93c5fd" opacity="0.5"/>`
+        };
+
+        return `
+          <div class="relative bg-gradient-to-br ${q.visual.bg} border-[3px] border-slate-800 rounded-2xl p-4 sm:p-5 mb-4 flex flex-col items-center justify-center shadow-[0_4px_0_#1e293b] overflow-hidden min-h-[132px]">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 120" preserveAspectRatio="none">
+              ${bgDecor[unitNumber] || bgDecor[1]}
+            </svg>
+            <div class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/95 border-[3px] border-slate-800 shadow-[0_4px_0_#1e293b] flex items-center justify-center text-4xl sm:text-5xl mb-2 animate-float select-none">
+              ${q.visual.emoji}
+            </div>
+            <span class="relative z-10 font-en text-xs sm:text-sm font-black text-slate-800 bg-white px-3.5 py-0.5 rounded-full border-2 border-slate-800 shadow-[0_2px_0_#1e293b]">
+              ${q.visual.label}
+            </span>
+            <div id="stamp-container" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"></div>
+          </div>
+        `;
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 8. APPLICATION STATE & STORAGE (Stars + Hero XP + Lesson Flow)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'lighthouse4_p2_progress_v2';
+    const LEGACY_STORAGE_KEY = 'lighthouse4_p2_progress_v1';
+
+    const AppState = {
+      view: 'home', // 'home' | 'lesson' | 'play' | 'result'
+      currentUnit: null,
+      qIndex: 0,
+      score: 0,
+      combo: 0,
+      answered: false,
+      selectedOption: null,
+      lessonRewardedUnits: {},
+      starsByUnit: { unit1: 0, unit2: 0, unit3: 0, unit4: 0, unit5: 0 },
+      xp: 0,
+
+      load() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.starsByUnit) this.starsByUnit = { ...this.starsByUnit, ...parsed.starsByUnit };
+              if (typeof parsed.xp === 'number') this.xp = parsed.xp;
+            }
+          } else {
+            // Migrate legacy v1 stars if available
+            const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (legacy) {
+              const parsed = JSON.parse(legacy);
+              if (parsed && typeof parsed === 'object') {
+                this.starsByUnit = { ...this.starsByUnit, ...parsed };
+                this.xp = this.getTotalStars() * 25;
+                this.save();
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('localStorage load failed:', e);
+        }
+      },
+
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            starsByUnit: this.starsByUnit,
+            xp: this.xp
+          }));
+        } catch (e) {
+          console.warn('localStorage save failed:', e);
+        }
+      },
+
+      addXp(amount, label = '') {
+        if (!amount || amount <= 0) return;
+        const before = getHeroLevelInfo(this.xp).current.level;
+        this.xp += amount;
+        this.save();
+        const afterInfo = getHeroLevelInfo(this.xp);
+        updateNavStats();
+        showXpToast(`+${amount} XP ${label}`);
+
+        if (afterInfo.current.level > before) {
+          setTimeout(() => openLevelUpModal(afterInfo.current), 450);
+        }
+      },
+
+      reset() {
+        this.starsByUnit = { unit1: 0, unit2: 0, unit3: 0, unit4: 0, unit5: 0 };
+        this.xp = 0;
+        this.lessonRewardedUnits = {};
+        this.save();
+        updateNavStats();
+        render();
+      },
+
+      getTotalStars() {
+        return Object.values(this.starsByUnit).reduce((a, b) => a + b, 0);
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 9. UI HELPERS (Nav Stats, XP Toast, Level-Up Modal)
+     * ============================================================================
+     */
+    const root = document.getElementById('app-root');
+
+    function updateNavStats() {
+      const starsEl = document.getElementById('nav-stars');
+      const maxStars = GAME_DATA.units.length * 3;
+      if (starsEl) starsEl.textContent = `${AppState.getTotalStars()} / ${maxStars}`;
+
+      const heroInfo = getHeroLevelInfo(AppState.xp);
+      const lvEl = document.getElementById('nav-hero-lv');
+      const titleEl = document.getElementById('nav-hero-title');
+      if (lvEl) lvEl.textContent = `Lv.${heroInfo.current.level}`;
+      if (titleEl) titleEl.textContent = heroInfo.current.title;
+    }
+
+    function showXpToast(text) {
+      const layer = document.getElementById('xp-toast-layer');
+      if (!layer) return;
+      const toast = document.createElement('div');
+      toast.className = 'animate-xp-float px-3.5 py-1.5 rounded-full bg-amber-300 border-2 border-slate-800 shadow-[0_3px_0_#1e293b] font-en font-black text-sm text-slate-900';
+      toast.textContent = `⚡ ${text}`;
+      layer.appendChild(toast);
+      setTimeout(() => toast.remove(), 1150);
+    }
+
+    function openLevelUpModal(levelObj) {
+      SoundEngine.levelUp();
+      Confetti.launch();
+      const modal = document.getElementById('levelup-modal');
+      document.getElementById('levelup-avatar').innerHTML = CartoonArt.hero(levelObj.level, 'happy');
+      document.getElementById('levelup-title').textContent = `Lv.${levelObj.level} ${levelObj.title}`;
+      document.getElementById('levelup-desc').textContent = `${levelObj.desc}（解鎖裝備：${levelObj.gear}）`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLevelUpModal() {
+      const modal = document.getElementById('levelup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderStars(count, max = 3, sizeClass = 'text-xl') {
+      let html = '';
+      for (let i = 0; i < max; i++) {
+        html += i < count
+          ? `<span class="${sizeClass} drop-shadow-sm">⭐</span>`
+          : `<span class="${sizeClass} opacity-25 grayscale">⭐</span>`;
+      }
+      return html;
+    }
+
+    function render() {
+      updateNavStats();
+      if (AppState.view === 'home') renderHome();
+      else if (AppState.view === 'lesson') renderLesson();
+      else if (AppState.view === 'play') renderQuestion();
+      else if (AppState.view === 'result') renderResult();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * ============================================================================
+     * 10. VIEW 1: HOME SCREEN (Hero Camp + 5 Cartoon Unit Cards)
+     * ============================================================================
+     */
+    function renderHome() {
+      const total = AppState.getTotalStars();
+      const { current, next, progressPct } = getHeroLevelInfo(AppState.xp);
+
+      root.innerHTML = `
+        <!-- Hero Growth Camp Card (角色升級系統) -->
+        <section class="bg-gradient-to-r from-white via-amber-50 to-sky-50 rounded-3xl cartoon-card p-5 sm:p-6 mb-7 animate-pop">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <!-- Hero Cartoon Avatar -->
+            <div class="relative shrink-0">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-b from-sky-100 to-amber-100 border-[3px] border-slate-800 shadow-[0_4px_0_#1e293b] p-1 animate-float">
+                ${CartoonArt.hero(current.level, 'idle')}
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 font-en font-black text-xs px-3 py-0.5 rounded-full bg-violet-600 text-white border-2 border-slate-800 whitespace-nowrap">
+                Lv.${current.level}
+              </span>
+            </div>
+
+            <!-- Hero Stats & Evolution Roadmap -->
+            <div class="flex-1 w-full text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1">
+                <div>
+                  <span class="text-xs font-black text-sky-700 bg-sky-100 border-2 border-slate-800 px-2.5 py-0.5 rounded-full">
+                    🐻 你的冒險拍檔：豆豆
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                    ${current.title} <span class="font-en text-base sm:text-lg text-violet-700 font-bold">(${current.enTitle})</span>
+                  </h2>
+                </div>
+                <div class="bg-amber-100 border-2 border-slate-800 rounded-2xl px-3 py-1.5 text-center">
+                  <div class="text-[11px] font-bold text-amber-900">目前裝備</div>
+                  <div class="text-xs sm:text-sm font-black text-slate-900">🎒 ${current.gear}</div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">${current.desc}</p>
+
+              <!-- XP Progress Bar -->
+              <div class="mb-3">
+                <div class="flex justify-between text-xs font-black mb-1">
+                  <span class="text-violet-800">⚡ 經驗值：${AppState.xp} XP</span>
+                  <span class="text-slate-600">${next ? `仲差 ${next.minXp - AppState.xp} XP 升級做「${next.title}」` : '🎉 已達最高傳說等級！'}</span>
+                </div>
+                <div class="w-full h-4 bg-white rounded-full border-2 border-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-violet-500 transition-all duration-500" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+
+              <!-- 5-Stage Evolution Badges -->
+              <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                ${HERO_LEVELS.map(lv => {
+                  const unlocked = AppState.xp >= lv.minXp;
+                  const isCurrent = lv.level === current.level;
+                  return `
+                    <div class="rounded-xl p-1.5 text-center border-2 ${
+                      isCurrent
+                        ? 'bg-violet-200 border-slate-800 shadow-[0_2px_0_#1e293b]'
+                        : unlocked
+                          ? 'bg-emerald-100 border-slate-800'
+                          : 'bg-slate-100 border-slate-300 opacity-60'
+                    }">
+                      <div class="font-en font-black text-xs ${unlocked ? 'text-slate-900' : 'text-slate-400'}">Lv.${lv.level}</div>
+                      <div class="text-[10px] sm:text-xs font-bold truncate ${unlocked ? 'text-slate-800' : 'text-slate-400'}">
+                        ${unlocked ? lv.title.slice(0, 4) : '🔒 未解鎖'}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">🗺️ 揀選冒險關卡</h3>
+            <p class="text-sm font-bold text-slate-700">每一關開始前都有「📖 1 分鐘中文小課堂」，學完先挑戰最穩陣！</p>
+          </div>
+        </div>
+
+        <!-- 5 Unit Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+          ${GAME_DATA.units.map(u => {
+            const earned = AppState.starsByUnit[u.id] || 0;
+            return `
+              <div class="bg-gradient-to-br ${u.theme.cardBg} rounded-3xl cartoon-card p-5 flex flex-col justify-between hover:-translate-y-0.5 transition-transform animate-pop">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-16 h-16 sm:w-18 sm:h-18 shrink-0 animate-float">
+                        ${CartoonArt.unitEmblem(u.id)}
+                      </div>
+                      <div>
+                        <span class="font-en text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-slate-800 ${u.theme.badge}">
+                          Unit ${u.number} · ${u.questions.length} 題
+                        </span>
+                        <h4 class="text-lg sm:text-xl font-black text-slate-900 mt-1.5 leading-snug">${u.title}</h4>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-0.5 bg-white px-2.5 py-1 rounded-2xl border-2 border-slate-800 shrink-0 shadow-[0_2px_0_#1e293b]">
+                      ${renderStars(earned, 3, 'text-base sm:text-lg')}
+                    </div>
+                  </div>
+
+                  <p class="font-en text-xs sm:text-sm font-bold text-slate-600 mb-3">${u.subtitle}</p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    ${u.tags.map(t => `<span class="font-en text-xs font-bold bg-white text-slate-800 px-2.5 py-1 rounded-xl border-2 border-slate-800">${t}</span>`).join('')}
+                  </div>
+                </div>
+
+                <div class="flex gap-2.5">
+                  <button data-start-lesson="${u.id}"
+                    class="btn-3d flex-1 py-3 rounded-2xl text-white font-black text-base flex items-center justify-center gap-1.5 ${u.theme.btn}">
+                    <span>📖 先學後玩</span>
+                    <span>▶</span>
+                  </button>
+                  <button data-quick-play="${u.id}"
+                    class="btn-3d px-3.5 py-3 rounded-2xl bg-white text-slate-800 font-black text-sm hover:bg-slate-50"
+                    title="跳過教學直接開始玩">
+                    ⚡ 直接玩
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+
+        <!-- Footer Tip & Reset -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/95 rounded-2xl cartoon-card-sm p-4 text-sm text-slate-700">
+          <div class="flex items-center gap-2 font-bold">
+            <span class="text-xl">💡</span>
+            <span>小貼士：答啱題目、連勝、同完成中文小課堂都會加 XP 幫豆豆升級變裝！</span>
+          </div>
+          ${(total > 0 || AppState.xp > 0) ? `
+            <button id="btn-open-reset"
+              class="btn-3d-sm shrink-0 px-4 py-2 rounded-xl bg-rose-100 text-rose-800 font-black hover:bg-rose-200">
+              🔄 重設進度
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      // Bind Lesson Start (Default primary flow: teach first, then play)
+      document.querySelectorAll('[data-start-lesson]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundEngine.click();
+          openLesson(btn.getAttribute('data-start-lesson'));
+        });
+      });
+
+      // Bind Quick Play
+      document.querySelectorAll('[data-quick-play]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundEngine.click();
+          startUnit(btn.getAttribute('data-quick-play'));
+        });
+      });
+
+      const resetBtn = document.getElementById('btn-open-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          SoundEngine.click();
+          openResetModal();
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 11. VIEW 2: PRE-GAME CHINESE TEACHING LESSON (開戰前中文小課堂)
+     * ============================================================================
+     */
+    function openLesson(unitId) {
+      const unit = GAME_DATA.units.find(u => u.id === unitId);
+      if (!unit) return;
+      AppState.currentUnit = unit;
+      AppState.view = 'lesson';
+      render();
+    }
+
+    function renderLesson() {
+      const unit = AppState.currentUnit;
+      const lesson = LESSON_DATA[unit.id];
+      const { current } = getHeroLevelInfo(AppState.xp);
+
+      root.innerHTML = `
+        <div class="max-w-3xl mx-auto animate-pop">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <button id="btn-lesson-home"
+              class="btn-3d-sm px-3.5 py-2 rounded-xl bg-white text-slate-800 font-black text-sm hover:bg-slate-50">
+              ← 返回主頁
+            </button>
+            <span class="font-en text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full border-2 border-slate-800 ${unit.theme.badge}">
+              📖 Unit ${unit.number} 開戰前中文小課堂
+            </span>
+          </div>
+
+          <!-- Main Lesson Storybook Panel -->
+          <div class="bg-white rounded-3xl cartoon-card p-5 sm:p-7 mb-5">
+            <!-- Unit Title Banner -->
+            <div class="flex items-center gap-3.5 pb-4 mb-5 border-b-2 border-dashed border-slate-200">
+              <div class="w-16 h-16 shrink-0">
+                ${CartoonArt.unitEmblem(unit.id)}
+              </div>
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900">${unit.title}</h2>
+                <p class="font-en text-xs sm:text-sm font-bold text-slate-500">${unit.subtitle}</p>
+              </div>
+            </div>
+
+            <!-- Cartoon Teacher Speech Bubble -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 mb-6">
+              <div class="w-24 h-24 shrink-0 rounded-2xl bg-amber-100 border-[3px] border-slate-800 shadow-[0_3px_0_#1e293b] p-1">
+                ${CartoonArt.hero(current.level, 'teach')}
+              </div>
+              <div class="speech-bubble flex-1 bg-white border-[3px] border-slate-800 rounded-2xl p-4 shadow-[0_4px_0_#1e293b]">
+                <div class="text-xs font-black text-amber-600 mb-1">🐻 豆豆老師話你知：</div>
+                <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${lesson.teacherIntro}</p>
+              </div>
+            </div>
+
+            <!-- Teaching Cards (文法秘笈) -->
+            <div class="space-y-4 mb-6">
+              ${lesson.cards.map((card, idx) => `
+                <div class="${card.color} rounded-2xl cartoon-card-sm p-4 sm:p-5">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-2xl">${card.icon}</span>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">${card.title}</h3>
+                  </div>
+                  <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed mb-3">
+                    ${card.ruleZh}
+                  </p>
+                  <div class="space-y-2">
+                    ${card.examples.map((ex, eIdx) => `
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white/95 rounded-xl border-2 border-slate-800 px-3.5 py-2.5">
+                        <div>
+                          <div class="font-en font-bold text-base sm:text-lg text-sky-800">${ex.en}</div>
+                          <div class="text-xs sm:text-sm font-bold text-slate-500">${ex.zh}</div>
+                        </div>
+                        <button data-speak-example="${idx}-${eIdx}"
+                          class="btn-3d-sm shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 font-black text-xs hover:bg-amber-300">
+                          🔊 聽發音
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Exam Trap Reminder -->
+            <div class="bg-rose-50 border-[2.5px] border-rose-500 rounded-2xl p-4 mb-6 flex items-start gap-3">
+              <span class="text-2xl shrink-0">⚠️</span>
+              <div>
+                <div class="text-xs font-black text-rose-700 uppercase tracking-wider mb-0.5">重點提提你</div>
+                <p class="text-sm sm:text-base font-bold text-rose-950 leading-relaxed">${lesson.tipZh}</p>
+              </div>
+            </div>
+
+            <!-- Start Game CTA -->
+            <button id="btn-lesson-start-game"
+              class="btn-3d w-full py-4 rounded-2xl text-white font-black text-lg sm:text-xl flex items-center justify-center gap-2 ${unit.theme.btn}">
+              <span>我明晒啦！開始挑戰 Unit ${unit.number}</span>
+              <span>🚀</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-lesson-home').addEventListener('click', () => {
+        SoundEngine.click();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        AppState.view = 'home';
+        render();
+      });
+
+      document.querySelectorAll('[data-speak-example]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundEngine.click();
+          const [cIdx, eIdx] = btn.getAttribute('data-speak-example').split('-').map(Number);
+          const text = lesson.cards[cIdx]?.examples[eIdx]?.en;
+          if (text) SpeechEngine.speak(text);
+        });
+      });
+
+      document.getElementById('btn-lesson-start-game').addEventListener('click', () => {
+        SoundEngine.click();
+        if (!AppState.lessonRewardedUnits[unit.id]) {
+          AppState.lessonRewardedUnits[unit.id] = true;
+          AppState.addXp(10, '完成小課堂');
+        }
+        startUnit(unit.id);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 12. VIEW 3: PLAY QUESTION SCREEN (Cartoon Visuals + Reacting Hero)
+     * ============================================================================
+     */
+    function startUnit(unitId) {
+      const unit = GAME_DATA.units.find(u => u.id === unitId);
+      if (!unit) return;
+      AppState.currentUnit = unit;
+      AppState.qIndex = 0;
+      AppState.score = 0;
+      AppState.combo = 0;
+      AppState.answered = false;
+      AppState.selectedOption = null;
+      AppState.view = 'play';
+      render();
+    }
+
+    function renderVisualBox(q, unitNumber) {
+      // Upgraded Cartoon SVG players for Unit 4 Part B
+      if (q.type === 'quantifier' && q.players) {
+        return `
+          <div class="bg-gradient-to-b from-sky-100 to-emerald-100 border-[3px] border-slate-800 rounded-2xl p-4 mb-4 shadow-[0_4px_0_#1e293b]">
+            <p class="text-xs font-black text-slate-800 text-center mb-3 bg-white inline-block px-3 py-1 rounded-full border-2 border-slate-800 mx-auto block w-fit">
+              👀 觀察呢 4 位卡通球員（Team Roll Call）
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-lg mx-auto items-end">
+              ${q.players.map((p, idx) => CartoonArt.teamPlayer(p, idx)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.visual) {
+        return CartoonArt.questionScene(q, unitNumber);
+      }
+      return '';
+    }
+
+    function renderQuestion() {
+      const unit = AppState.currentUnit;
+      const q = unit.questions[AppState.qIndex];
+      const totalQ = unit.questions.length;
+      const progressPct = Math.round(((AppState.qIndex + (AppState.answered ? 1 : 0)) / totalQ) * 100);
+      const { current } = getHeroLevelInfo(AppState.xp);
+
+      let heroMood = 'idle';
+      if (AppState.answered) {
+        heroMood = AppState.selectedOption === q.answer ? 'happy' : 'thinking';
+      }
+
+      // Display sentence with highlighted target nouns [[...]] and blank/filled answer
+      let displaySentence = q.sentence.replace(
+        /\[\[(.*?)\]\]/g,
+        '<span class="inline-block bg-amber-200 text-amber-950 px-2 py-0.5 rounded-xl border-2 border-slate-800 mx-0.5">$1</span>'
+      );
+      if (AppState.answered && displaySentence.includes('___')) {
+        displaySentence = displaySentence.replace(
+          '___',
+          `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-emerald-200 text-emerald-950 border-2 border-slate-800">${q.answer}</span>`
+        );
+      } else if (displaySentence === '___') {
+        displaySentence = AppState.answered
+          ? `<span class="text-emerald-700">${q.fullSentence}</span>`
+          : `<span class="text-slate-400 text-lg sm:text-xl">（請喺下面揀出正確句子）</span>`;
+      } else {
+        displaySentence = displaySentence.replace(
+          '___',
+          `<span class="inline-block min-w-[76px] border-b-4 border-dashed border-sky-500 mx-1 text-sky-600">?</span>`
+        );
+      }
+
+      root.innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          <!-- Unit Header & Progress Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <button id="btn-back-home"
+                class="btn-3d-sm px-3 py-1.5 rounded-xl bg-white text-slate-800 font-black text-xs sm:text-sm hover:bg-slate-50">
+                ← 主頁
+              </button>
+              <button id="btn-review-lesson"
+                class="btn-3d-sm px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 font-black text-xs sm:text-sm hover:bg-amber-300">
+                📖 重溫教學
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              ${AppState.combo >= 2 ? `
+                <span class="animate-pop px-2.5 py-1 rounded-full bg-orange-300 border-2 border-slate-800 text-slate-900 font-black text-xs sm:text-sm">
+                  🔥 ${AppState.combo} 連勝！
+                </span>
+              ` : ''}
+              <div class="bg-white px-3 py-1 rounded-full border-2 border-slate-800 text-xs sm:text-sm font-black">
+                <span class="font-en text-sky-700">Unit ${unit.number}</span>
+                <span class="mx-1 text-slate-300">|</span>
+                <span class="font-en text-slate-800">${AppState.qIndex + 1} / ${totalQ}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-4 bg-white rounded-full border-2 border-slate-800 overflow-hidden mb-5">
+            <div class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-500 rounded-full" style="width: ${progressPct}%"></div>
+          </div>
+
+          <!-- Main Question Card -->
+          <div class="bg-white rounded-3xl cartoon-card p-5 sm:p-7">
+            <!-- Badge + Hero Companion + Speak Button -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-slate-800 p-0.5 shrink-0 ${heroMood === 'happy' ? 'animate-happy' : ''}">
+                  ${CartoonArt.hero(current.level, heroMood)}
+                </div>
+                <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full border-2 border-slate-800 ${unit.theme.badge}">
+                  ${q.badge}
+                </span>
+              </div>
+              <button id="btn-speak-q"
+                class="btn-3d-sm flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-200 text-amber-950 font-black text-xs sm:text-sm hover:bg-amber-300">
+                <span>🔊</span>
+                <span>朗讀句子</span>
+              </button>
+            </div>
+
+            <!-- Cartoon Visual Scene -->
+            ${renderVisualBox(q, unit.number)}
+
+            <!-- Chinese Prompt -->
+            <p class="text-sm sm:text-base font-black text-slate-700 mb-2">${q.promptZh}</p>
+
+            <!-- English Sentence Box -->
+            <div class="bg-sky-50 border-[2.5px] border-slate-800 rounded-2xl p-4 sm:p-5 text-center mb-5">
+              <p class="font-en font-bold text-xl sm:text-2xl text-slate-900 leading-relaxed">
+                ${displaySentence}
+              </p>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="options-list" class="grid grid-cols-1 ${q.options.every(o => o.length <= 16) ? 'sm:grid-cols-3' : ''} gap-3">
+              ${q.options.map((opt, idx) => {
+                let btnStyle = 'bg-white text-slate-900 hover:bg-sky-100';
+                if (AppState.answered) {
+                  if (opt === q.answer) {
+                    btnStyle = 'bg-emerald-300 text-emerald-950';
+                  } else if (opt === AppState.selectedOption && opt !== q.answer) {
+                    btnStyle = 'bg-rose-200 text-rose-900';
+                  } else {
+                    btnStyle = 'bg-slate-100 text-slate-400 opacity-70';
+                  }
+                }
+                return `
+                  <button data-opt-idx="${idx}" ${AppState.answered ? 'disabled' : ''}
+                    class="btn-3d w-full py-3.5 px-4 rounded-2xl font-en font-bold text-lg sm:text-xl transition-all ${btnStyle}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Feedback & Pedagogical Hint Box -->
+            <div id="feedback-box" class="mt-5 ${AppState.answered ? '' : 'hidden'}"></div>
+          </div>
+        </div>
+      `;
+
+      // Bind Back Home
+      document.getElementById('btn-back-home').addEventListener('click', () => {
+        SoundEngine.click();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        AppState.view = 'home';
+        render();
+      });
+
+      // Bind Review Lesson
+      document.getElementById('btn-review-lesson').addEventListener('click', () => {
+        SoundEngine.click();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        AppState.view = 'lesson';
+        render();
+      });
+
+      // Bind Speak Button
+      document.getElementById('btn-speak-q').addEventListener('click', () => {
+        SoundEngine.click();
+        const textToRead = AppState.answered ? q.fullSentence : (q.sentence === '___' ? q.fullSentence : q.sentence);
+        SpeechEngine.speak(textToRead);
+      });
+
+      // Auto-read on fresh question load
+      if (!AppState.answered && SpeechEngine.autoRead && q.sentence !== '___') {
+        setTimeout(() => SpeechEngine.speak(q.sentence), 250);
+      }
+
+      // Bind Option Clicks
+      document.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (AppState.answered) return;
+          const idx = Number(btn.getAttribute('data-opt-idx'));
+          handleAnswer(q.options[idx], btn);
+        });
+      });
+
+      if (AppState.answered) {
+        renderFeedbackContent(q);
+      }
+    }
+
+    function handleAnswer(selected, btnEl) {
+      const q = AppState.currentUnit.questions[AppState.qIndex];
+      const isCorrect = selected === q.answer;
+
+      AppState.answered = true;
+      AppState.selectedOption = selected;
+
+      if (isCorrect) {
+        AppState.score += 1;
+        AppState.combo += 1;
+        SoundEngine.correct();
+        const bonus = AppState.combo >= 3 ? 5 : 0;
+        AppState.addXp(15 + bonus, bonus ? '連勝加成!' : '答啱啦!');
+      } else {
+        AppState.combo = 0;
+        SoundEngine.wrong();
+        AppState.addXp(5, '努力鼓勵分');
+        if (btnEl) btnEl.classList.add('animate-shake');
+      }
+
+      renderQuestion();
+
+      // Unit 3 Stamp Animation (MUST ✅ / MUST NOT ❌)
+      if (q.stamp) {
+        SoundEngine.stamp();
+        const stampBox = document.getElementById('stamp-container');
+        if (stampBox) {
+          const isMust = q.stamp === 'MUST';
+          stampBox.innerHTML = `
+            <div class="animate-stamp px-5 py-2 rounded-2xl border-4 font-en font-black text-2xl sm:text-3xl tracking-wider shadow-lg bg-white/95 ${
+              isMust ? 'border-emerald-600 text-emerald-600' : 'border-rose-600 text-rose-600'
+            }">
+              ${isMust ? 'MUST ✅' : 'MUST NOT ❌'}
+            </div>
+          `;
+        }
+      }
+
+      if (SpeechEngine.autoRead) {
+        setTimeout(() => SpeechEngine.speak(q.fullSentence), 350);
+      }
+    }
+
+    function renderFeedbackContent(q) {
+      const box = document.getElementById('feedback-box');
+      if (!box) return;
+      const isCorrect = AppState.selectedOption === q.answer;
+      const isLast = AppState.qIndex === AppState.currentUnit.questions.length - 1;
+
+      box.className = `mt-5 p-4 sm:p-5 rounded-2xl cartoon-card-sm animate-pop ${
+        isCorrect ? 'bg-emerald-50' : 'bg-amber-50'
+      }`;
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${isCorrect ? '🎉' : '💡'}</span>
+            <h4 class="font-black text-base sm:text-lg ${isCorrect ? 'text-emerald-900' : 'text-amber-950'}">
+              ${isCorrect ? '答啱咗！豆豆為你歡呼！' : '唔緊要！一齊睇下中文文法小錦囊：'}
+            </h4>
+          </div>
+          <button id="btn-speak-fb"
+            class="btn-3d-sm shrink-0 px-3 py-1 rounded-xl bg-white text-amber-900 font-black text-xs hover:bg-amber-100">
+            🔊 聽完整句子
+          </button>
+        </div>
+
+        <p class="font-en font-bold text-base sm:text-lg text-slate-900 bg-white px-3.5 py-2 rounded-xl border-2 border-slate-800 mb-2.5">
+          ✅ ${q.fullSentence}
+        </p>
+
+        <p class="text-sm sm:text-base font-bold text-slate-700 mb-4 leading-relaxed">
+          ${q.hintZh}
+        </p>
+
+        <button id="btn-next-q"
+          class="btn-3d w-full py-3.5 rounded-2xl font-black text-base sm:text-lg text-white ${
+            isCorrect ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-sky-500 hover:bg-sky-600'
+          }">
+          ${isLast ? '睇成績、拎星星同 XP！🏆' : '下一題 →'}
+        </button>
+      `;
+
+      document.getElementById('btn-speak-fb').addEventListener('click', () => {
+        SoundEngine.click();
+        SpeechEngine.speak(q.fullSentence);
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        SoundEngine.click();
+        if (isLast) {
+          finishUnit();
+        } else {
+          AppState.qIndex += 1;
+          AppState.answered = false;
+          AppState.selectedOption = null;
+          render();
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 13. VIEW 4: RESULT / CELEBRATION SCREEN
+     * ============================================================================
+     */
+    function finishUnit() {
+      const unit = AppState.currentUnit;
+      const totalQ = unit.questions.length;
+      const ratio = AppState.score / totalQ;
+
+      let stars = 1;
+      if (ratio >= 0.85) stars = 3;
+      else if (ratio >= 0.6) stars = 2;
+
+      if (stars > (AppState.starsByUnit[unit.id] || 0)) {
+        AppState.starsByUnit[unit.id] = stars;
+        AppState.save();
+      }
+
+      AppState.view = 'result';
+      render();
+      SoundEngine.fanfare();
+      Confetti.launch();
+      AppState.addXp(25, '過關大獎!');
+    }
+
+    function renderResult() {
+      const unit = AppState.currentUnit;
+      const totalQ = unit.questions.length;
+      const ratio = AppState.score / totalQ;
+      const stars = ratio >= 0.85 ? 3 : ratio >= 0.6 ? 2 : 1;
+      const { current, next, progressPct } = getHeroLevelInfo(AppState.xp);
+
+      const praise =
+        stars === 3 ? '超班！你同豆豆係 Lighthouse 4 英文小博士！🏆' :
+        stars === 2 ? '做得好好呀！再玩多一次實拎到 3 粒星！💪' :
+        '好努力呀！重溫下小課堂再挑戰，一定會越嚟越叻！🌟';
+
+      root.innerHTML = `
+        <div class="max-w-lg mx-auto bg-white rounded-3xl cartoon-card p-6 sm:p-8 text-center animate-pop">
+          <div class="w-32 h-32 mx-auto mb-2 animate-float">
+            ${CartoonArt.hero(current.level, 'happy')}
+          </div>
+          <span class="font-en text-xs font-black uppercase px-3.5 py-1 rounded-full border-2 border-slate-800 ${unit.theme.badge}">
+            Unit ${unit.number} 過關成功！
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-2">${unit.title}</h2>
+
+          <div class="flex items-center justify-center gap-2 my-4">
+            ${renderStars(stars, 3, 'text-5xl')}
+          </div>
+
+          <div class="bg-amber-50 border-[2.5px] border-slate-800 rounded-2xl p-4 mb-4">
+            <p class="font-en font-black text-2xl sm:text-3xl text-amber-900 mb-1">
+              ${AppState.score} / ${totalQ} 題答啱
+            </p>
+            <p class="text-sm sm:text-base font-bold text-slate-700">${praise}</p>
+          </div>
+
+          <!-- Hero XP Summary -->
+          <div class="bg-violet-50 border-[2.5px] border-slate-800 rounded-2xl p-3.5 mb-5 text-left">
+            <div class="flex justify-between text-xs font-black mb-1">
+              <span class="text-violet-900">🐻 Lv.${current.level} ${current.title}</span>
+              <span class="text-violet-700">⚡ ${AppState.xp} XP</span>
+            </div>
+            <div class="w-full h-3.5 bg-white rounded-full border-2 border-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-400 to-violet-500 transition-all duration-500" style="width: ${progressPct}%"></div>
+            </div>
+            <p class="text-[11px] font-bold text-slate-600 mt-1">
+              ${next ? `再儲 ${next.minXp - AppState.xp} XP 就可以進化成「${next.title}」！` : '🏆 豆豆已經係最高傳說形態啦！'}
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="btn-retry-unit"
+              class="btn-3d flex-1 py-3.5 rounded-2xl bg-amber-300 text-slate-900 font-black text-base hover:bg-amber-400">
+              🔄 再玩一次
+            </button>
+            <button id="btn-go-home"
+              class="btn-3d flex-1 py-3.5 rounded-2xl bg-sky-500 text-white font-black text-base hover:bg-sky-600">
+              🏠 返回主頁
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-retry-unit').addEventListener('click', () => {
+        SoundEngine.click();
+        startUnit(unit.id);
+      });
+      document.getElementById('btn-go-home').addEventListener('click', () => {
+        SoundEngine.click();
+        AppState.view = 'home';
+        render();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 14. GLOBAL CONTROLS & MODAL EVENTS
+     * ============================================================================
+     */
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-home-logo').addEventListener('click', () => {
+      SoundEngine.click();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      AppState.view = 'home';
+      render();
+    });
+
+    document.getElementById('btn-nav-hero').addEventListener('click', () => {
+      SoundEngine.click();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      AppState.view = 'home';
+      render();
+    });
+
+    document.getElementById('btn-toggle-sfx').addEventListener('click', () => {
+      SoundEngine.muted = !SoundEngine.muted;
+      const icon = document.getElementById('sfx-icon');
+      const label = document.getElementById('sfx-label');
+      const btn = document.getElementById('btn-toggle-sfx');
+      if (SoundEngine.muted) {
+        icon.textContent = '🔇';
+        label.textContent = '音效: 關';
+        btn.className = 'btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-500';
+      } else {
+        icon.textContent = '🔊';
+        label.textContent = '音效: 開';
+        btn.className = 'btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-200 text-sky-950 hover:bg-sky-300';
+        SoundEngine.click();
+      }
+    });
+
+    document.getElementById('btn-toggle-autoread').addEventListener('click', () => {
+      SoundEngine.click();
+      SpeechEngine.autoRead = !SpeechEngine.autoRead;
+      const label = document.getElementById('autoread-label');
+      const btn = document.getElementById('btn-toggle-autoread');
+      if (SpeechEngine.autoRead) {
+        label.textContent = '朗讀: 開';
+        btn.className = 'btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-200 text-emerald-950 hover:bg-emerald-300';
+      } else {
+        label.textContent = '朗讀: 關';
+        btn.className = 'btn-3d-sm flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-500';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    });
+
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      SoundEngine.click();
+      closeResetModal();
+    });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      SoundEngine.click();
+      closeResetModal();
+      AppState.reset();
+    });
+
+    document.getElementById('btn-close-levelup').addEventListener('click', () => {
+      SoundEngine.click();
+      closeLevelUpModal();
+    });
+
+    // Boot Application on Window Load
+    window.onload = function () {
+      AppState.load();
+      render();
+    };
+  </script>
+</body>
+</html>
